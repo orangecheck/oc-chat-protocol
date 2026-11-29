@@ -4,7 +4,7 @@ All notable changes to the OC Chat protocol.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.6.0] — 2026-11-29
 
 Channel resolution changes: a reader of this version can resolve a channel to an earlier version than a 0.5.0 reader does. Messages, queues and the directory are unchanged.
 
