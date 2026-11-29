@@ -1,5 +1,5 @@
 {
-  "description": "Channel version bindings (SPEC §8.3.1 and §8.6, from 0.3.0; the live-copy rule from 0.6.0). Every descriptor version carries, in a `binding` tag, the kind-30078 device record that binds its event pubkey: an OC Lock v3 record for a Bitcoin address, a §8.6 session record with its vouch for a did:oc. Every version, the genesis included, counts only by an authorized copy whose binding is live now (no revocation seen on any relay, the device's own or, for a did:oc, the auth host's); a version with no such copy does not count, nor does any version built on it, so a revocation withdraws everything the revoked key signed, however it is dated, until a live device publishes a copy. At a fork, and among the geneses of one channel_id, a version the founder signed ranks first, any other second; among the tips left (versions nothing on a resolving chain supersedes), a closed tip wins, then the longest chain, then the freshest created_at of the signed content (never the event's), then the lowest descriptor_id, so a re-open supersedes every closed tip; a live device's copy of a version counts for it. A founder can re-sign a channel with a new genesis for the same channel_id when no version verifies or the inbox-key device is revoked. Only the founder changes status or successor_channel_id: an admin's supersede that changes either is unauthorized, whatever the status. A retired host key verifies only a vouch issued before its retired_at.",
+  "description": "Channel version bindings (SPEC §8.3.1 and §8.6, from 0.3.0; the live-copy rule from 0.6.0). Every descriptor version carries, in a `binding` tag, the kind-30078 device record that binds its event pubkey: an OC Lock v3 record for a Bitcoin address, a §8.6 session record with its vouch for a did:oc. Every version, the genesis included, counts only by an authorized copy whose binding is live now (no revocation seen on any relay, the device's own or, for a did:oc, the auth host's); a version with no such copy does not count, nor does any version built on it, so a revocation withdraws everything the revoked key signed, however it is dated, until a live device publishes a copy. At a fork, and among the geneses of one channel_id, a version the founder signed ranks first, any other second; among the tips left (versions nothing on a resolving chain supersedes), a closed tip wins, then the longest chain, then the freshest created_at of the signed content (never the event's), then the lowest descriptor_id, so a re-open supersedes every closed tip; a live device's copy of a version counts for it. The rank looks only at the versions at the fork, so a founder's version built on an admin's edit outranks that admin's fork from an earlier version, and outlasts the admin's revocation of the key it edited with, only through the founder's own copy of the edit, which a founder's client publishes (§8.3.1). It copies only up to the founder's own last version: a copy past it would rank an admin's version as the founder's, and the founder's fork from its last version would no longer overrule it. A founder can re-sign a channel with a new genesis for the same channel_id when no version verifies or the inbox-key device is revoked. Only the founder changes status or successor_channel_id: an admin's supersede that changes either is unauthorized, whatever the status. A retired host key verifies only a vouch issued before its retired_at.",
   "spec": "§8.3.1, §8.6",
   "inputs": {
     "addresses": {
@@ -9,7 +9,9 @@
       "founder_L": "bc1qt95lqr64arnwv42sgkd3n9q0ddpmxzj8hlqu42",
       "founder_P": "bc1qn9ljzqvlq0s4e7gvm4h7f6dq8datzwssly22py",
       "admin_N": "bc1qsw0uuhudzpetuzml877ean47lth6uq4zxnhr56",
-      "added_by_thief_U": "bc1q0ayzwz3xsnwjh8jpg8kkjyke8kwxkl4v9grutg"
+      "added_by_thief_U": "bc1q0ayzwz3xsnwjh8jpg8kkjyke8kwxkl4v9grutg",
+      "founder_Q": "bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t",
+      "admin_O": "bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu"
     },
     "successors": {
       "successor_S1": "2a8bbcfea14bf2c67f39c561e3a502a297317abe6fda43809333a448dfce0a1b",
@@ -881,6 +883,142 @@
         "pubkey": "969b87585b8355eafc6f0e0ca61572694d8f082fb8c56daff3e7057992426fe5",
         "id": "3d9206b1b7cedeb110afb086e3ac7e9d276d46958568f92c457dda1331227223",
         "sig": "31aa8fbf58de8c346ce88d285a04a6720b59472e6cb263a84a666a00352d01a6653df2304d77bc7e2d33ea6263030d26878c2806ca959d6de2f7df08e9505b27"
+      },
+      "bind_Q_KQ0": {
+        "kind": 30078,
+        "tags": [
+          [
+            "d",
+            "oc-lock:device:bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t"
+          ],
+          [
+            "addr",
+            "bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t"
+          ],
+          [
+            "device_id",
+            "cc6c5634edcd3ab4ebdd7498770e6b85"
+          ],
+          [
+            "device_pk",
+            "a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53"
+          ],
+          [
+            "alg",
+            "x25519"
+          ],
+          [
+            "binding_sig",
+            "AkcwRAIgfQufegUBZf217ACcPjZ5w7YHnHb/JfpxTEu3PN4nymYCIEr94VoBpHR8PTAPR03TkD0z6W3rUqqCSQz9Itbn2Mh6ASEDdftJoI0/HllYSHmeuIHew8vdxaCukpPbBUhwuyhuvXk="
+          ]
+        ],
+        "content": "oc-lock:device-bind:v3\naddress: bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\ndevice_pk: a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\nnostr_pk: a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\ndevice_id: cc6c5634edcd3ab4ebdd7498770e6b85\ncreated_at: 2026-10-04T00:00:00.000Z\n",
+        "created_at": 1791072000,
+        "pubkey": "a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3",
+        "id": "3bce9d666ed1e2c22243d813a36f7d7b085ae5b35222492e52839941118ff0ee",
+        "sig": "0750b92cc7110351b9e1c4ffb5357e16a3eae42c4371a04c88dcdeeac264dadee1e2cfa93b72b183ce62767d78c75b77b3f60c8c44e69224de03759a2d6c886d"
+      },
+      "bind_O_KO": {
+        "kind": 30078,
+        "tags": [
+          [
+            "d",
+            "oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu"
+          ],
+          [
+            "addr",
+            "bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu"
+          ],
+          [
+            "device_id",
+            "facbfe308c9f7a3b20d0446a537aa34c"
+          ],
+          [
+            "device_pk",
+            "a236fbca15aca2bfd2e1d0869874d80c53b09377fc52aab1ea9fe62c20a18f10"
+          ],
+          [
+            "alg",
+            "x25519"
+          ],
+          [
+            "binding_sig",
+            "AkgwRQIhAJrotXVjCdCgKU7T/XjGXEi98v4XfC1SkyRakeodVJIFAiBKssgGC2hBJw3/gb9pDXZrS/yVM9ouhMY+3/kbLejuvgEhAprXJIAUxndK7FW+InBNNquiQ+Da/wrcFSLTCyPxpniZ"
+          ]
+        ],
+        "content": "oc-lock:device-bind:v3\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\ndevice_pk: a236fbca15aca2bfd2e1d0869874d80c53b09377fc52aab1ea9fe62c20a18f10\nnostr_pk: e2497cdcc00fc9c514a7296ba1a8e244de94b0902304abb7776d31076d9bcc00\ndevice_id: facbfe308c9f7a3b20d0446a537aa34c\ncreated_at: 2026-10-04T00:01:00.000Z\n",
+        "created_at": 1791072060,
+        "pubkey": "e2497cdcc00fc9c514a7296ba1a8e244de94b0902304abb7776d31076d9bcc00",
+        "id": "b1f05abcade1bc2c501c6b39ea4a4752aa14c5318828d3d915c01514f2ff132b",
+        "sig": "d6dd9768e72ebd8f7c956f987f82e56b6d14eea64034693ac533e9fd6365dc9e27dd2c218f22bd5cfa56b1a1ce7e0ff5c796d7151dc0961290bc1cfbef91a124"
+      },
+      "bind_O_KO2": {
+        "kind": 30078,
+        "tags": [
+          [
+            "d",
+            "oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu"
+          ],
+          [
+            "addr",
+            "bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu"
+          ],
+          [
+            "device_id",
+            "bfc44129845170debd743fa2da88db4e"
+          ],
+          [
+            "device_pk",
+            "fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d"
+          ],
+          [
+            "alg",
+            "x25519"
+          ],
+          [
+            "binding_sig",
+            "AkcwRAIgVbFnHFOaDuPIKW1nghwGSDBVtLPKd0106cQrzr7MYXoCIHcf8aXcO+qNPf+vWorPqcl535nKtEuY/R5bS2bIGJTdASECmtckgBTGd0rsVb4icE02q6JD4Nr/CtwVItMLI/GmeJk="
+          ]
+        ],
+        "content": "oc-lock:device-bind:v3\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\ndevice_pk: fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\nnostr_pk: 4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\ndevice_id: bfc44129845170debd743fa2da88db4e\ncreated_at: 2026-10-04T00:02:00.000Z\n",
+        "created_at": 1791072120,
+        "pubkey": "4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403",
+        "id": "0502e2a3dbd6cdfdf77e13c8e87f6072c20eb366f7aa1c6ffc1cebf21f61cf40",
+        "sig": "7a7d09d9cb39888a9727e07c9d3fe779b3820c8eedf0d6b9d77e779a538c6eaa19010c04dff24db530246a873a40ed045cf8f312edaaee2383d4cd249f519578"
+      },
+      "revoke_O_KO": {
+        "kind": 30078,
+        "tags": [
+          [
+            "d",
+            "oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu"
+          ],
+          [
+            "addr",
+            "bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu"
+          ],
+          [
+            "device_id",
+            "facbfe308c9f7a3b20d0446a537aa34c"
+          ],
+          [
+            "device_pk",
+            "revoked"
+          ],
+          [
+            "alg",
+            "x25519"
+          ],
+          [
+            "binding_sig",
+            "AkgwRQIhAIHRIbl1quY6Otsciz5T9wwxHDJpGUeTF9qeZsSBRI9GAiAT+v/e8DjcFkP609Gpjc//eqe6FrDkgqnDu9bjUzRYnAEhAprXJIAUxndK7FW+InBNNquiQ+Da/wrcFSLTCyPxpniZ"
+          ]
+        ],
+        "content": "oc-lock:device-revoke:v2\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\ndevice_id: facbfe308c9f7a3b20d0446a537aa34c\nrevoked_at: 2026-10-14T00:00:00.000Z\n",
+        "created_at": 1791936000,
+        "pubkey": "4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403",
+        "id": "0b9de3415b4fb9e7810fd2010441c5a2bd1c832e61698807f116bb4408ce206f",
+        "sig": "14a3affbd6b66f5724d79b6c7f80b8aa845721fd5c7b97c8db8199089a9f7dfd1381b726ccc154d4d295d3b4bb9383f0d67cc0aa53d37ef29863a99ab22e1372"
       }
     },
     "versions": {
@@ -2609,6 +2747,332 @@
         "content": "{\"v\":1,\"channel_id\":\"76a4fad0b9ad87bd73d10361753ab71dadcbe181c5ff72d523ca15739cbabf47\",\"slug\":\"harbour\",\"founder_address\":\"bc1qn9ljzqvlq0s4e7gvm4h7f6dq8datzwssly22py\",\"founder_inbox_pubkey\":\"4a751068b7c2f5dde78fcf6a63862a4fd2bd55b49a99dd4b7d94330bcea9a08d\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[],\"moderators\":[],\"title\":\"Harbour, kept by N\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791331200,\"supersedes\":\"966afac76e3d49dd738527016a09c3c9e534eae1a2915f511792448c6cf830a9\",\"status\":\"closed\"}",
         "id": "f56b32b1468aa575c20b57bb4b163f8d2e0fe1b65af3552ee7e3ee6dc6c03799",
         "sig": "c1a7c3da740c1fbf6ea1fc0e0b57b5ab5104a0f2e15209b6b16bc81049a0825bf1b9a1509136108576552b6bfcddb0d69c4890b8dc8cb9d61c46365c114e3b3f"
+      },
+      "QG_by_KQ0": {
+        "pubkey": "a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3",
+        "created_at": 1791158400,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "descriptor_id",
+            "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"addr\",\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"device_id\",\"cc6c5634edcd3ab4ebdd7498770e6b85\"],[\"device_pk\",\"a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgfQufegUBZf217ACcPjZ5w7YHnHb/JfpxTEu3PN4nymYCIEr94VoBpHR8PTAPR03TkD0z6W3rUqqCSQz9Itbn2Mh6ASEDdftJoI0/HllYSHmeuIHew8vdxaCukpPbBUhwuyhuvXk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\\ndevice_pk: a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\\nnostr_pk: a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\\ndevice_id: cc6c5634edcd3ab4ebdd7498770e6b85\\ncreated_at: 2026-10-04T00:00:00.000Z\\n\",\"created_at\":1791072000,\"pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"id\":\"3bce9d666ed1e2c22243d813a36f7d7b085ae5b35222492e52839941118ff0ee\",\"sig\":\"0750b92cc7110351b9e1c4ffb5357e16a3eae42c4371a04c88dcdeeac264dadee1e2cfa93b72b183ce62767d78c75b77b3f60c8c44e69224de03759a2d6c886d\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791158400,\"supersedes\":null}",
+        "id": "c6de5c2d6d0357c10996d7350e5360942cdf55eaad4808411dad2c8580aaa576",
+        "sig": "2a2d09fd88c684d73aac5259a54aa9b033f9052567f0555b7addef19e1cbc99ea01d76fe98dc381a1fbaeb7a25ffaef74d01bd8309fb03187749c2278f94494f"
+      },
+      "QE1_by_O_KO": {
+        "pubkey": "e2497cdcc00fc9c514a7296ba1a8e244de94b0902304abb7776d31076d9bcc00",
+        "created_at": 1791244800,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "descriptor_id",
+            "7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"addr\",\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"device_id\",\"facbfe308c9f7a3b20d0446a537aa34c\"],[\"device_pk\",\"a236fbca15aca2bfd2e1d0869874d80c53b09377fc52aab1ea9fe62c20a18f10\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkgwRQIhAJrotXVjCdCgKU7T/XjGXEi98v4XfC1SkyRakeodVJIFAiBKssgGC2hBJw3/gb9pDXZrS/yVM9ouhMY+3/kbLejuvgEhAprXJIAUxndK7FW+InBNNquiQ+Da/wrcFSLTCyPxpniZ\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\\ndevice_pk: a236fbca15aca2bfd2e1d0869874d80c53b09377fc52aab1ea9fe62c20a18f10\\nnostr_pk: e2497cdcc00fc9c514a7296ba1a8e244de94b0902304abb7776d31076d9bcc00\\ndevice_id: facbfe308c9f7a3b20d0446a537aa34c\\ncreated_at: 2026-10-04T00:01:00.000Z\\n\",\"created_at\":1791072060,\"pubkey\":\"e2497cdcc00fc9c514a7296ba1a8e244de94b0902304abb7776d31076d9bcc00\",\"id\":\"b1f05abcade1bc2c501c6b39ea4a4752aa14c5318828d3d915c01514f2ff132b\",\"sig\":\"d6dd9768e72ebd8f7c956f987f82e56b6d14eea64034693ac533e9fd6365dc9e27dd2c218f22bd5cfa56b1a1ce7e0ff5c796d7151dc0961290bc1cfbef91a124\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, by O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791244800,\"supersedes\":\"ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9\"}",
+        "id": "32fd224703e03cb89c1185f7c61a2abd5a4f2a351ac455c4330231640c3ecdd6",
+        "sig": "f3517b6aafd9eaa7e9b318c00feac6c976928ff426a2d03f837e7be6697374daf4d4fd7e03ca4f7c1f4d8a11b3617a5c860b4e8cc43345e1dfc4c647537d21d7"
+      },
+      "QE1_copy_by_founder_KQ0": {
+        "pubkey": "a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3",
+        "created_at": 1791331140,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "descriptor_id",
+            "7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"addr\",\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"device_id\",\"cc6c5634edcd3ab4ebdd7498770e6b85\"],[\"device_pk\",\"a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgfQufegUBZf217ACcPjZ5w7YHnHb/JfpxTEu3PN4nymYCIEr94VoBpHR8PTAPR03TkD0z6W3rUqqCSQz9Itbn2Mh6ASEDdftJoI0/HllYSHmeuIHew8vdxaCukpPbBUhwuyhuvXk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\\ndevice_pk: a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\\nnostr_pk: a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\\ndevice_id: cc6c5634edcd3ab4ebdd7498770e6b85\\ncreated_at: 2026-10-04T00:00:00.000Z\\n\",\"created_at\":1791072000,\"pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"id\":\"3bce9d666ed1e2c22243d813a36f7d7b085ae5b35222492e52839941118ff0ee\",\"sig\":\"0750b92cc7110351b9e1c4ffb5357e16a3eae42c4371a04c88dcdeeac264dadee1e2cfa93b72b183ce62767d78c75b77b3f60c8c44e69224de03759a2d6c886d\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, by O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791244800,\"supersedes\":\"ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9\"}",
+        "id": "e0b56c8eefceef58a55e0c7e5b1eec0498f1c15901e2caf29fe12e1819cc0925",
+        "sig": "f6f2b7f889120946ab45a8cd4a295a86d1f8b1ede3ed8a17651dcb1d2384e02308cbd07d495782a148a9a473c4cc2046fbe809fecd2c93ae0806c491ccc86c12"
+      },
+      "QV_removes_O_by_KQ0": {
+        "pubkey": "a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3",
+        "created_at": 1791331200,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:c3f57ef99786755222e887a8d84c2ef758a0d9d652c4ef2f8d462a4442d2b742"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483"
+          ],
+          [
+            "descriptor_id",
+            "c3f57ef99786755222e887a8d84c2ef758a0d9d652c4ef2f8d462a4442d2b742"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"addr\",\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"device_id\",\"cc6c5634edcd3ab4ebdd7498770e6b85\"],[\"device_pk\",\"a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgfQufegUBZf217ACcPjZ5w7YHnHb/JfpxTEu3PN4nymYCIEr94VoBpHR8PTAPR03TkD0z6W3rUqqCSQz9Itbn2Mh6ASEDdftJoI0/HllYSHmeuIHew8vdxaCukpPbBUhwuyhuvXk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\\ndevice_pk: a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\\nnostr_pk: a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\\ndevice_id: cc6c5634edcd3ab4ebdd7498770e6b85\\ncreated_at: 2026-10-04T00:00:00.000Z\\n\",\"created_at\":1791072000,\"pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"id\":\"3bce9d666ed1e2c22243d813a36f7d7b085ae5b35222492e52839941118ff0ee\",\"sig\":\"0750b92cc7110351b9e1c4ffb5357e16a3eae42c4371a04c88dcdeeac264dadee1e2cfa93b72b183ce62767d78c75b77b3f60c8c44e69224de03759a2d6c886d\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[],\"moderators\":[],\"title\":\"Quay, by O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791331200,\"supersedes\":\"7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483\"}",
+        "id": "dfebe5518d0995bcaf32b564c7e2d9097cf74651cfd21f6dc74874ee0aa3538e",
+        "sig": "98f5aebec8dcb077a6c7d9cb65c750f20edb7936578d7a91ffb681bcbe3b1e642b40f19874a83486a2aaf0e900d3bfeab0d051c181d692c8d956d83c2c6791e0"
+      },
+      "QF1_by_O_KO2": {
+        "pubkey": "4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403",
+        "created_at": 1792022400,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:f8de5339256aa1b4eebf214e2b225406a992d471159c83c9708fe5d473cc5e9b"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "descriptor_id",
+            "f8de5339256aa1b4eebf214e2b225406a992d471159c83c9708fe5d473cc5e9b"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"addr\",\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"device_id\",\"bfc44129845170debd743fa2da88db4e\"],[\"device_pk\",\"fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgVbFnHFOaDuPIKW1nghwGSDBVtLPKd0106cQrzr7MYXoCIHcf8aXcO+qNPf+vWorPqcl535nKtEuY/R5bS2bIGJTdASECmtckgBTGd0rsVb4icE02q6JD4Nr/CtwVItMLI/GmeJk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\\ndevice_pk: fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\\nnostr_pk: 4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\\ndevice_id: bfc44129845170debd743fa2da88db4e\\ncreated_at: 2026-10-04T00:02:00.000Z\\n\",\"created_at\":1791072120,\"pubkey\":\"4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\",\"id\":\"0502e2a3dbd6cdfdf77e13c8e87f6072c20eb366f7aa1c6ffc1cebf21f61cf40\",\"sig\":\"7a7d09d9cb39888a9727e07c9d3fe779b3820c8eedf0d6b9d77e779a538c6eaa19010c04dff24db530246a873a40ed045cf8f312edaaee2383d4cd249f519578\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, O again\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1792022400,\"supersedes\":\"ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9\"}",
+        "id": "7694ce1dbe0c409f8353ddba61d4f53fe188a0d91a2bea45e0f5c83fb723f4d8",
+        "sig": "c29bcaa5689acbc0516c478b62b4644c3e4bbb50c527723493393cc7fb62e533bb431dab31da2f5fdc8db8c9b4283021d90cd8f0d2fcaceb97df902e9aa3546f"
+      },
+      "QF2_by_O_KO2": {
+        "pubkey": "4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403",
+        "created_at": 1792022460,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:91571fab91eca973b7a63417b77a66f8a39fd023a01fe436d63ad6ba40a52a45"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "f8de5339256aa1b4eebf214e2b225406a992d471159c83c9708fe5d473cc5e9b"
+          ],
+          [
+            "descriptor_id",
+            "91571fab91eca973b7a63417b77a66f8a39fd023a01fe436d63ad6ba40a52a45"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"addr\",\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"device_id\",\"bfc44129845170debd743fa2da88db4e\"],[\"device_pk\",\"fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgVbFnHFOaDuPIKW1nghwGSDBVtLPKd0106cQrzr7MYXoCIHcf8aXcO+qNPf+vWorPqcl535nKtEuY/R5bS2bIGJTdASECmtckgBTGd0rsVb4icE02q6JD4Nr/CtwVItMLI/GmeJk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\\ndevice_pk: fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\\nnostr_pk: 4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\\ndevice_id: bfc44129845170debd743fa2da88db4e\\ncreated_at: 2026-10-04T00:02:00.000Z\\n\",\"created_at\":1791072120,\"pubkey\":\"4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\",\"id\":\"0502e2a3dbd6cdfdf77e13c8e87f6072c20eb366f7aa1c6ffc1cebf21f61cf40\",\"sig\":\"7a7d09d9cb39888a9727e07c9d3fe779b3820c8eedf0d6b9d77e779a538c6eaa19010c04dff24db530246a873a40ed045cf8f312edaaee2383d4cd249f519578\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, O again\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1792022460,\"supersedes\":\"f8de5339256aa1b4eebf214e2b225406a992d471159c83c9708fe5d473cc5e9b\"}",
+        "id": "72e001b2e98da60854d234c8388cbc62f50b331879fa53f283cff7be1cf4b665",
+        "sig": "0865f1519f2e954f8e603f3a0f2eecb5cf1b27e7c4bd934c345675f9e54a8fe0e9ffcd7be8801d18f43e25cbafae0c350a87e8d76ba0833bcf8a7aa8b985c450"
+      },
+      "QF3_by_O_KO2": {
+        "pubkey": "4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403",
+        "created_at": 1792022520,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:397c3cb2e12635b750cb0d64ba688464028eac86089998af813a1497efa51a9d"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "91571fab91eca973b7a63417b77a66f8a39fd023a01fe436d63ad6ba40a52a45"
+          ],
+          [
+            "descriptor_id",
+            "397c3cb2e12635b750cb0d64ba688464028eac86089998af813a1497efa51a9d"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"addr\",\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"device_id\",\"bfc44129845170debd743fa2da88db4e\"],[\"device_pk\",\"fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgVbFnHFOaDuPIKW1nghwGSDBVtLPKd0106cQrzr7MYXoCIHcf8aXcO+qNPf+vWorPqcl535nKtEuY/R5bS2bIGJTdASECmtckgBTGd0rsVb4icE02q6JD4Nr/CtwVItMLI/GmeJk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\\ndevice_pk: fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\\nnostr_pk: 4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\\ndevice_id: bfc44129845170debd743fa2da88db4e\\ncreated_at: 2026-10-04T00:02:00.000Z\\n\",\"created_at\":1791072120,\"pubkey\":\"4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\",\"id\":\"0502e2a3dbd6cdfdf77e13c8e87f6072c20eb366f7aa1c6ffc1cebf21f61cf40\",\"sig\":\"7a7d09d9cb39888a9727e07c9d3fe779b3820c8eedf0d6b9d77e779a538c6eaa19010c04dff24db530246a873a40ed045cf8f312edaaee2383d4cd249f519578\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, O again\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1792022520,\"supersedes\":\"91571fab91eca973b7a63417b77a66f8a39fd023a01fe436d63ad6ba40a52a45\"}",
+        "id": "b9bb536fb15614d48bf6fcbca7a72885fdf5dc869aaf08fd53da64f4b04a6b6e",
+        "sig": "3ba658920c6d635610ce495f62e2d8efaf52029318ed3e6572693293195fd19edf61ddf033ab93bd7d24242c163033ceaf9a21242bd8bde2bad6742ad4388962"
+      },
+      "QH1_by_O_KO2": {
+        "pubkey": "4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403",
+        "created_at": 1791504000,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "descriptor_id",
+            "4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"addr\",\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"device_id\",\"bfc44129845170debd743fa2da88db4e\"],[\"device_pk\",\"fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgVbFnHFOaDuPIKW1nghwGSDBVtLPKd0106cQrzr7MYXoCIHcf8aXcO+qNPf+vWorPqcl535nKtEuY/R5bS2bIGJTdASECmtckgBTGd0rsVb4icE02q6JD4Nr/CtwVItMLI/GmeJk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\\ndevice_pk: fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\\nnostr_pk: 4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\\ndevice_id: bfc44129845170debd743fa2da88db4e\\ncreated_at: 2026-10-04T00:02:00.000Z\\n\",\"created_at\":1791072120,\"pubkey\":\"4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\",\"id\":\"0502e2a3dbd6cdfdf77e13c8e87f6072c20eb366f7aa1c6ffc1cebf21f61cf40\",\"sig\":\"7a7d09d9cb39888a9727e07c9d3fe779b3820c8eedf0d6b9d77e779a538c6eaa19010c04dff24db530246a873a40ed045cf8f312edaaee2383d4cd249f519578\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, run by O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791504000,\"supersedes\":\"ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9\"}",
+        "id": "25ba33f544875f77d8b17d56091cc27034fd3b2cc47245c77ce2582b1a2cb138",
+        "sig": "86c512c8f73e625236e0b7f912d369ec99a30f19b86de78f28475ccdf6231fe55aef8ca4803eebe7810d1460ed2814141b2e2d1b5ba85e3b0880b4ff5ae8e876"
+      },
+      "QH2_by_O_KO2": {
+        "pubkey": "4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403",
+        "created_at": 1791504060,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:022b63caaffa6f7ba72f56de7f0a16a15433df7f60e08196b416ccb1ea9459d8"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3"
+          ],
+          [
+            "descriptor_id",
+            "022b63caaffa6f7ba72f56de7f0a16a15433df7f60e08196b416ccb1ea9459d8"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"addr\",\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],[\"device_id\",\"bfc44129845170debd743fa2da88db4e\"],[\"device_pk\",\"fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgVbFnHFOaDuPIKW1nghwGSDBVtLPKd0106cQrzr7MYXoCIHcf8aXcO+qNPf+vWorPqcl535nKtEuY/R5bS2bIGJTdASECmtckgBTGd0rsVb4icE02q6JD4Nr/CtwVItMLI/GmeJk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\\ndevice_pk: fb0a754509ff94035cdea384d50deb43d434051b355fa4ce47dba9b8c5301d7d\\nnostr_pk: 4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\\ndevice_id: bfc44129845170debd743fa2da88db4e\\ncreated_at: 2026-10-04T00:02:00.000Z\\n\",\"created_at\":1791072120,\"pubkey\":\"4f91b3580dfff63e073881f8420ae273dbd5b6e2ee55da29f201fb7791a8b403\",\"id\":\"0502e2a3dbd6cdfdf77e13c8e87f6072c20eb366f7aa1c6ffc1cebf21f61cf40\",\"sig\":\"7a7d09d9cb39888a9727e07c9d3fe779b3820c8eedf0d6b9d77e779a538c6eaa19010c04dff24db530246a873a40ed045cf8f312edaaee2383d4cd249f519578\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, run by O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791504060,\"supersedes\":\"4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3\"}",
+        "id": "10464d3fcb55b14c7a3ca9a07afcf02f5ebb70b255934f3872f73f243d2e20f7",
+        "sig": "ed7d20406b8fd9902ee6d62cbdd5d97aa363f8359d27e3578691e17777dee4d89c8001a9b72aefff5845882856731d76349a87dc1662b56138287826677e704a"
+      },
+      "QH1_copy_by_founder_KQ0": {
+        "pubkey": "a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3",
+        "created_at": 1791590400,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "descriptor_id",
+            "4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"addr\",\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"device_id\",\"cc6c5634edcd3ab4ebdd7498770e6b85\"],[\"device_pk\",\"a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgfQufegUBZf217ACcPjZ5w7YHnHb/JfpxTEu3PN4nymYCIEr94VoBpHR8PTAPR03TkD0z6W3rUqqCSQz9Itbn2Mh6ASEDdftJoI0/HllYSHmeuIHew8vdxaCukpPbBUhwuyhuvXk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\\ndevice_pk: a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\\nnostr_pk: a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\\ndevice_id: cc6c5634edcd3ab4ebdd7498770e6b85\\ncreated_at: 2026-10-04T00:00:00.000Z\\n\",\"created_at\":1791072000,\"pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"id\":\"3bce9d666ed1e2c22243d813a36f7d7b085ae5b35222492e52839941118ff0ee\",\"sig\":\"0750b92cc7110351b9e1c4ffb5357e16a3eae42c4371a04c88dcdeeac264dadee1e2cfa93b72b183ce62767d78c75b77b3f60c8c44e69224de03759a2d6c886d\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8zjwftcm2sqhq2aupuu8mqch57wzys0c43dpsu\"],\"moderators\":[],\"title\":\"Quay, run by O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791504000,\"supersedes\":\"ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9\"}",
+        "id": "d5eddeaf99cccc21e5a2a16cb079af74712c29fdedf6431a26d433876781e353",
+        "sig": "a45f2b9cc7bb67d6f50a261c403032a30c72d3dea3b1bf83cfa2998194c2b564b9dfe294391b2e14bdc5236bcf1b77ea1e3b68efab0faac408c7a3e6125dada6"
+      },
+      "QW_removes_O_by_KQ0": {
+        "pubkey": "a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3",
+        "created_at": 1791676800,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:8636f3ed55886d9467ee3e741531c611eabe3ddfc7f3ab6dfc8b2005c61ad372"
+          ],
+          [
+            "t",
+            "99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f"
+          ],
+          [
+            "s",
+            "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9"
+          ],
+          [
+            "descriptor_id",
+            "8636f3ed55886d9467ee3e741531c611eabe3ddfc7f3ab6dfc8b2005c61ad372"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"addr\",\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\"],[\"device_id\",\"cc6c5634edcd3ab4ebdd7498770e6b85\"],[\"device_pk\",\"a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkcwRAIgfQufegUBZf217ACcPjZ5w7YHnHb/JfpxTEu3PN4nymYCIEr94VoBpHR8PTAPR03TkD0z6W3rUqqCSQz9Itbn2Mh6ASEDdftJoI0/HllYSHmeuIHew8vdxaCukpPbBUhwuyhuvXk=\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\\ndevice_pk: a1735eac90e404917b60bb6d6a14449a8ba48a39f2bee6618eaf749d01928f53\\nnostr_pk: a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\\ndevice_id: cc6c5634edcd3ab4ebdd7498770e6b85\\ncreated_at: 2026-10-04T00:00:00.000Z\\n\",\"created_at\":1791072000,\"pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"id\":\"3bce9d666ed1e2c22243d813a36f7d7b085ae5b35222492e52839941118ff0ee\",\"sig\":\"0750b92cc7110351b9e1c4ffb5357e16a3eae42c4371a04c88dcdeeac264dadee1e2cfa93b72b183ce62767d78c75b77b3f60c8c44e69224de03759a2d6c886d\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"99b1dbe0964a659f3b9914b19ba9975145aaeec158857d319a3826933fcbe03f\",\"slug\":\"quay\",\"founder_address\":\"bc1quqycgrank6kfqeykr9zedmng0rz6pg2nj86s0t\",\"founder_inbox_pubkey\":\"a133f8f00af5163383dd38794fca262a696058b65c882c7b772244e61eac53c3\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[],\"moderators\":[],\"title\":\"Quay\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791676800,\"supersedes\":\"ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9\"}",
+        "id": "e61e9718d88f7c5f289d775e8bedb46d0f018159db24d852c17b2443546c4b20",
+        "sig": "2163345a8112093059c01e6e774157d11eb7060f4a241b5bbc3b55b21f382fd13757b8ed236f6461ffdad0819bc5a3ca15dcaef18ae83e37bcf1556c4154853d"
       }
     },
     "descriptor_ids": {
@@ -2670,7 +3134,18 @@
       "PX2_on_PV3_by_U": "e7714bf549b069e1213236185c364864e836b016d7c87d9ccd570126c027accb",
       "PA2_by_N_KN": "966afac76e3d49dd738527016a09c3c9e534eae1a2915f511792448c6cf830a9",
       "PA2_copy_by_N_KN2": "966afac76e3d49dd738527016a09c3c9e534eae1a2915f511792448c6cf830a9",
-      "PA3_close_by_KP0": "b4a8e7ea93e3e0a35f1496b1b2f3a5cfa069bd9221fd97ec6f8ef0dbfa1f46d4"
+      "PA3_close_by_KP0": "b4a8e7ea93e3e0a35f1496b1b2f3a5cfa069bd9221fd97ec6f8ef0dbfa1f46d4",
+      "QG_by_KQ0": "ab8856f72b183417be8a4d760a3074ccaea7902bbbdaa483aa6db10e0337a8d9",
+      "QE1_by_O_KO": "7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483",
+      "QE1_copy_by_founder_KQ0": "7ea4543b7880043a6b9038f39db36febd11e8e157b19abacfbfff8568fcf3483",
+      "QV_removes_O_by_KQ0": "c3f57ef99786755222e887a8d84c2ef758a0d9d652c4ef2f8d462a4442d2b742",
+      "QF1_by_O_KO2": "f8de5339256aa1b4eebf214e2b225406a992d471159c83c9708fe5d473cc5e9b",
+      "QF2_by_O_KO2": "91571fab91eca973b7a63417b77a66f8a39fd023a01fe436d63ad6ba40a52a45",
+      "QF3_by_O_KO2": "397c3cb2e12635b750cb0d64ba688464028eac86089998af813a1497efa51a9d",
+      "QH1_by_O_KO2": "4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3",
+      "QH2_by_O_KO2": "022b63caaffa6f7ba72f56de7f0a16a15433df7f60e08196b416ccb1ea9459d8",
+      "QH1_copy_by_founder_KQ0": "4f9e02c01fa9de9b32ff79863fcf868b48245b5ae6c339efbf81084602b731d3",
+      "QW_removes_O_by_KQ0": "8636f3ed55886d9467ee3e741531c611eabe3ddfc7f3ab6dfc8b2005c61ad372"
     },
     "jwks_rotated": {
       "keys": [
@@ -3479,6 +3954,141 @@
         "epochs": 3,
         "status": "closed",
         "admins": []
+      }
+    },
+    {
+      "name": "an admin revoking its own device withdraws its edit and the founder's removal of the admin built on it; the admin's fork from the genesis with its live device is then the tip",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QV_removes_O_by_KQ0",
+        "QF1_by_O_KO2"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2",
+        "revoke_O_KO"
+      ],
+      "expected": {
+        "tip": "QF1_by_O_KO2",
+        "epochs": 2,
+        "status": "active",
+        "admins": [
+          "admin_O"
+        ]
+      }
+    },
+    {
+      "name": "with the founder's copy of the admin's edit, published with the founder's version on it, the founder's removal of the admin stands and overrules the admin's fork",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QE1_copy_by_founder_KQ0",
+        "QV_removes_O_by_KQ0",
+        "QF1_by_O_KO2"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2",
+        "revoke_O_KO"
+      ],
+      "expected": {
+        "tip": "QV_removes_O_by_KQ0",
+        "epochs": 3,
+        "status": "active",
+        "admins": []
+      }
+    },
+    {
+      "name": "with no revocation, an admin's longer fork from the genesis wins when the founder signed neither version at that fork",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QV_removes_O_by_KQ0",
+        "QF1_by_O_KO2",
+        "QF2_by_O_KO2",
+        "QF3_by_O_KO2"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2"
+      ],
+      "expected": {
+        "tip": "QF3_by_O_KO2",
+        "epochs": 4,
+        "status": "active",
+        "admins": [
+          "admin_O"
+        ]
+      }
+    },
+    {
+      "name": "with the founder's copy of the admin's edit, the founder's branch overrules the admin's longer fork",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QE1_copy_by_founder_KQ0",
+        "QV_removes_O_by_KQ0",
+        "QF1_by_O_KO2",
+        "QF2_by_O_KO2",
+        "QF3_by_O_KO2"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2"
+      ],
+      "expected": {
+        "tip": "QV_removes_O_by_KQ0",
+        "epochs": 3,
+        "status": "active",
+        "admins": []
+      }
+    },
+    {
+      "name": "the founder's fork from its own last version overrules an admin's longer branch above that version that no founder copy carries",
+      "versions": [
+        "QG_by_KQ0",
+        "QH1_by_O_KO2",
+        "QH2_by_O_KO2",
+        "QW_removes_O_by_KQ0"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2"
+      ],
+      "expected": {
+        "tip": "QW_removes_O_by_KQ0",
+        "epochs": 2,
+        "status": "active",
+        "admins": []
+      }
+    },
+    {
+      "name": "a founder's copy of an admin's version above the founder's last version ranks it as the founder's, so the admin's longer branch outranks the founder's fork: a founder's client copies only up to its own last version",
+      "versions": [
+        "QG_by_KQ0",
+        "QH1_by_O_KO2",
+        "QH2_by_O_KO2",
+        "QH1_copy_by_founder_KQ0",
+        "QW_removes_O_by_KQ0"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2"
+      ],
+      "expected": {
+        "tip": "QH2_by_O_KO2",
+        "epochs": 3,
+        "status": "active",
+        "admins": [
+          "admin_O"
+        ]
       }
     }
   ],
