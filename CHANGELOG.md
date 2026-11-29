@@ -4,6 +4,19 @@ All notable changes to the OC Chat protocol.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+Channel resolution changes: a reader of this version can resolve a channel to an earlier version than a 0.5.0 reader does. Messages, queues and the directory are unchanged.
+
+### Changed
+- **§8.3.1 every version needs a live copy.** A copy of a version counts only while its binding is live now, for every version of a chain, the genesis included, not only the last. A version with no such copy does not count, nor does any version built on it, so a revocation withdraws everything the revoked key signed, however it is dated, until a live device publishes a copy. Through 0.5.0 a version with a later version after it stood on its binding whatever happened to the key since.
+- **§8.3.1 a revoking client keeps its channels.** Every revocation, not only a routine rotation, is preceded by the copy step: the client shows the user every version the device signed, on any branch, the user confirms the version each channel should stand at, and the client copies from a live device each version the device signed on the path to it before it publishes the revocation. It never copies a version the user has not confirmed. A device whose key is a channel's `founder_inbox_pubkey` leads to a new genesis instead. A client that finds its user's versions under a device revoked elsewhere offers the same copies.
+- **§8.3.1 fork rank.** Two ranks: a version the founder signed, then any other. The rank for a founder version signed with a binding since revoked is gone, since such a version counts only through a live copy.
+- **§8.3.1 reading.** The forward walk no longer gives a revoked key's earlier versions as a reason to read that key.
+- **§11.** The channel line states the live-copy rule and the copy step.
+- **SECURITY.** S-CH-9: what a stolen device key can sign while it is live, what its revocation withdraws, and what that costs the owner until a live device copies the versions: a thief holding a session device's key can revoke that device and drop the founder's versions it signed until then, which is recoverable and grants no authority. S-CH-10: the holder of a retired auth-host key could vouch a session device with an earlier date; the host retires a key only once its private half is destroyed and removes, never retires, a key that may be leaked.
+- **Vector `vc20`.** Six cases restate their results under the rule: an admin's self-revoked edit and what follows fall back to the genesis; three cases whose genesis the revoked inbox key signed, and one whose session device revoked itself, no longer resolve; a thief's fork with a revoked non-inbox key falls back to the genesis without copies. Three other case names now describe the rule they show. Six cases are new, on a second channel with fresh keys: a thief's version with the revoked founder key and the version its admin built on it do not count, whether dated after or before the revocation; the thief's repeat from the founder's later version does not count; without the founder's copy, the channel falls back to the genesis; and an admin's revoked edit drops the founder's close built on it until the admin's live device copies the edit.
+
 ## [0.5.0] — 2026-11-21
 
 The checklist, the security notes and the walkthrough describe the v0 profile that ships (§7.6, §7.7). The wire is unchanged.
