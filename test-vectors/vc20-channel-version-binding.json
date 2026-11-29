@@ -1,5 +1,5 @@
 {
-  "description": "Channel version bindings (SPEC §8.3.1 and §8.6, from 0.3.0; the live-copy rule from 0.6.0). Every descriptor version carries, in a `binding` tag, the kind-30078 device record that binds its event pubkey: an OC Lock v3 record for a Bitcoin address, a §8.6 session record with its vouch for a did:oc. Every version, the genesis included, counts only by an authorized copy whose binding is live now (no revocation seen on any relay, the device's own or, for a did:oc, the auth host's); a version with no such copy does not count, nor does any version built on it, so a revocation withdraws everything the revoked key signed, however it is dated, until a live device publishes a copy. At a fork, and among the geneses of one channel_id, a version the founder signed ranks first, any other second; among the tips left (versions nothing on a resolving chain supersedes), a closed tip wins, then the longest chain, then the freshest created_at of the signed content (never the event's), then the lowest descriptor_id, so a re-open supersedes every closed tip; a live device's copy of a version counts for it. The rank looks only at the versions at the fork, so a founder's version built on an admin's edit outranks that admin's fork from an earlier version, and outlasts the admin's revocation of the key it edited with, only through the founder's own copy of the edit, which a founder's client publishes (§8.3.1). A copy made later, when the founder's device loads the channel, does the same. It copies only up to the founder's own last version: a copy past it would rank an admin's version as the founder's, and the founder's fork from its last version would no longer overrule it. A founder can re-sign a channel with a new genesis for the same channel_id when no version verifies or the inbox-key device is revoked. Only the founder changes status or successor_channel_id: an admin's supersede that changes either is unauthorized, whatever the status. A retired host key verifies only a vouch issued before its retired_at.",
+  "description": "Channel version bindings (SPEC §8.3.1 and §8.6, from 0.3.0; the live-copy rule from 0.6.0). Every descriptor version carries, in a `binding` tag, the kind-30078 device record that binds its event pubkey: an OC Lock v3 record for a Bitcoin address, a §8.6 session record with its vouch for a did:oc. Every version, the genesis included, counts only by an authorized copy whose binding is live now (no revocation seen on any relay, the device's own or, for a did:oc, the auth host's); a version with no such copy does not count, nor does any version built on it, so a revocation withdraws everything the revoked key signed, however it is dated, until a live device publishes a copy. At a fork, and among the geneses of one channel_id, a version the founder signed ranks first, any other second; among the tips left (versions nothing on a resolving chain supersedes), a closed tip wins, then the longest chain, then the freshest created_at of the signed content (never the event's), then the lowest descriptor_id, so a re-open supersedes every closed tip; a live device's copy of a version counts for it. The rank looks only at the versions at the fork, so a founder's version built on an admin's edit outranks that admin's fork from an earlier version, and outlasts the admin's revocation of the key it edited with, only through the founder's own copy of the edit, which a founder's client publishes (§8.3.1). A copy made later, when the founder's device loads the channel, does the same, and one that changes the tip is a decision its user confirms: with two founder devices on an admin's two forks, one device's copy can overrule the other's later decision. It copies only up to the founder's own last version: a copy past it would rank an admin's version as the founder's, and the founder's fork from its last version would no longer overrule it. A founder can re-sign a channel with a new genesis for the same channel_id when no version verifies or the inbox-key device is revoked. Only the founder changes status or successor_channel_id: an admin's supersede that changes either is unauthorized, whatever the status. A retired host key verifies only a vouch issued before its retired_at.",
   "spec": "§8.3.1, §8.6",
   "inputs": {
     "addresses": {
@@ -1019,6 +1019,40 @@
         "pubkey": "1f0dedd9ae0d8eaca99673567834094d8cfaa0dfa6549e135b71e9b8289f2779",
         "id": "6df0376f20ae3d252445051d874d7672dbab8ad3d875b5be23b0a6b37fb1450f",
         "sig": "85084056139ca7a3b56a969fff841cd6d660329315d62a1da09f38bef3363d3d83fd36d0ee9557213900715bfe61067ee4f4bd66b565ead0c5ba2eef86cfb63f"
+      },
+      "bind_Q_KQ1": {
+        "kind": 30078,
+        "tags": [
+          [
+            "d",
+            "oc-lock:device:bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq"
+          ],
+          [
+            "addr",
+            "bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq"
+          ],
+          [
+            "device_id",
+            "6a21bc700bbb329fa91bc1ed39d96853"
+          ],
+          [
+            "device_pk",
+            "c4921b553eb5e6debc93f3df24790c088354aeca1f0df53785360bf7cdfbbb54"
+          ],
+          [
+            "alg",
+            "x25519"
+          ],
+          [
+            "binding_sig",
+            "AkgwRQIhAK2trHZVQdSGDaUiLsqYP8oaf2Z7SKg2hQezsiRYc3uJAiBYDdMgbz+bmpGK7sco+PmutTDvRjzMwNL3lC8NDMK3pAEhAtXg6dcagEkRiiI8bpazHJ2QpkLf6GpmtQ+SlIfeHpW5"
+          ]
+        ],
+        "content": "oc-lock:device-bind:v3\naddress: bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\ndevice_pk: c4921b553eb5e6debc93f3df24790c088354aeca1f0df53785360bf7cdfbbb54\nnostr_pk: 776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff\ndevice_id: 6a21bc700bbb329fa91bc1ed39d96853\ncreated_at: 2026-10-04T00:03:00.000Z\n",
+        "created_at": 1791072180,
+        "pubkey": "776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff",
+        "id": "bffedff18926eaff7a3f0558e31149ca40de97e011f9c0d45ffad7c024cbe3f1",
+        "sig": "6b5fa5a52c3e69b7587bfac8b47f947f8f404a4cb69b09d4f992f703b82c0a99d875821dae55970ec34383a7a88f6db3aa17589fc81095bab7e5c2a7b314c008"
       }
     },
     "versions": {
@@ -3103,6 +3137,96 @@
         "content": "{\"v\":1,\"channel_id\":\"0fb2e1405a65014c96d1b20dc90d011c558d30bd71a52a9a87b1e0da13a7c8d5\",\"slug\":\"quay\",\"founder_address\":\"bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\",\"founder_inbox_pubkey\":\"f3611e488c587c6186984424dca26793418afed32252f1be31bae2f984e48d91\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8azrx3kj0ewmhjhjd6a8qn2vrkt5gnmrhyzf5p\"],\"moderators\":[],\"title\":\"Quay, by O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791244800,\"supersedes\":\"70a372f7646b9cf967050107ede12ef97057eab385967165c0a01173fe9b19c5\"}",
         "id": "1cb0bfaf7c17692c80b3a06e6086278e44017ba9d247b59e02a9565e5e9fbd78",
         "sig": "4ae4e20646f22a6884629fdcb3dff79b018dcfc03cbaded6a8e5389fda59ef35d925ce9270093bb1e95734ee6b1654e7af2a7e00662131ec64cc115e9a9c6bbc"
+      },
+      "QVA_keeps_O_by_KQ0": {
+        "pubkey": "f3611e488c587c6186984424dca26793418afed32252f1be31bae2f984e48d91",
+        "created_at": 1791417600,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:726a89aa787fd781d5613e36cc261c5bf0e045b7c04170a9d453adc813d7396a"
+          ],
+          [
+            "t",
+            "0fb2e1405a65014c96d1b20dc90d011c558d30bd71a52a9a87b1e0da13a7c8d5"
+          ],
+          [
+            "s",
+            "7e34836267426882ed160d26b16bab27de0cf82cb038414a4f420a775c2934ec"
+          ],
+          [
+            "descriptor_id",
+            "726a89aa787fd781d5613e36cc261c5bf0e045b7c04170a9d453adc813d7396a"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\"],[\"addr\",\"bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\"],[\"device_id\",\"6f60d553093e227d890f95d9ef0b0feb\"],[\"device_pk\",\"a245160684b49e4a7d316f8757e61d0a670a0efd6f6a494138504da025b2de44\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkgwRQIhAJtqkHhxgTTkoprj7CYnGslKiMTbZGidn3zsHHfyzGj5AiAmLyguE4nYjUc1kwcPr26KzG6Lrys7FMiTTfoWgcqQDgEhAtXg6dcagEkRiiI8bpazHJ2QpkLf6GpmtQ+SlIfeHpW5\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\\ndevice_pk: a245160684b49e4a7d316f8757e61d0a670a0efd6f6a494138504da025b2de44\\nnostr_pk: f3611e488c587c6186984424dca26793418afed32252f1be31bae2f984e48d91\\ndevice_id: 6f60d553093e227d890f95d9ef0b0feb\\ncreated_at: 2026-10-04T00:00:00.000Z\\n\",\"created_at\":1791072000,\"pubkey\":\"f3611e488c587c6186984424dca26793418afed32252f1be31bae2f984e48d91\",\"id\":\"a5034e0c605fac5bd4e113d86eef889f5d504f44815ebbfd8543d08c64a0daea\",\"sig\":\"37de430faecdfaeb22ff95dce9a95a7e45831895b40c5514311a70a9ee7600e3d986f10a493ff8d877477a5e851ead05cf5034c6d0474d528e247f724c16f155\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"0fb2e1405a65014c96d1b20dc90d011c558d30bd71a52a9a87b1e0da13a7c8d5\",\"slug\":\"quay\",\"founder_address\":\"bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\",\"founder_inbox_pubkey\":\"f3611e488c587c6186984424dca26793418afed32252f1be31bae2f984e48d91\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8azrx3kj0ewmhjhjd6a8qn2vrkt5gnmrhyzf5p\"],\"moderators\":[],\"title\":\"Quay, kept by A\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1791417600,\"supersedes\":\"7e34836267426882ed160d26b16bab27de0cf82cb038414a4f420a775c2934ec\"}",
+        "id": "076a65b797bc6910eb29d142238544d3780ea431a0079b7b8337a23338849922",
+        "sig": "bca16e0dbdecd8290dddfc3446109cda20c47ac2c28568de491702a347bee833f793ab1b8c96a0e64729f86592f5355c20d3ffb5b20c9a0215c26c2ca8a8d1d5"
+      },
+      "QVB_removes_O_by_KQ1": {
+        "pubkey": "776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff",
+        "created_at": 1792195200,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:c1d80d970d843c381ea0d2a745f509077e71e9008b28a04a2e9cf77b6243324b"
+          ],
+          [
+            "t",
+            "0fb2e1405a65014c96d1b20dc90d011c558d30bd71a52a9a87b1e0da13a7c8d5"
+          ],
+          [
+            "s",
+            "38de55429342e38343c3e0704c9c5374e12a43135586589e587634ccbdf4a397"
+          ],
+          [
+            "descriptor_id",
+            "c1d80d970d843c381ea0d2a745f509077e71e9008b28a04a2e9cf77b6243324b"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\"],[\"addr\",\"bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\"],[\"device_id\",\"6a21bc700bbb329fa91bc1ed39d96853\"],[\"device_pk\",\"c4921b553eb5e6debc93f3df24790c088354aeca1f0df53785360bf7cdfbbb54\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkgwRQIhAK2trHZVQdSGDaUiLsqYP8oaf2Z7SKg2hQezsiRYc3uJAiBYDdMgbz+bmpGK7sco+PmutTDvRjzMwNL3lC8NDMK3pAEhAtXg6dcagEkRiiI8bpazHJ2QpkLf6GpmtQ+SlIfeHpW5\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\\ndevice_pk: c4921b553eb5e6debc93f3df24790c088354aeca1f0df53785360bf7cdfbbb54\\nnostr_pk: 776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff\\ndevice_id: 6a21bc700bbb329fa91bc1ed39d96853\\ncreated_at: 2026-10-04T00:03:00.000Z\\n\",\"created_at\":1791072180,\"pubkey\":\"776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff\",\"id\":\"bffedff18926eaff7a3f0558e31149ca40de97e011f9c0d45ffad7c024cbe3f1\",\"sig\":\"6b5fa5a52c3e69b7587bfac8b47f947f8f404a4cb69b09d4f992f703b82c0a99d875821dae55970ec34383a7a88f6db3aa17589fc81095bab7e5c2a7b314c008\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"0fb2e1405a65014c96d1b20dc90d011c558d30bd71a52a9a87b1e0da13a7c8d5\",\"slug\":\"quay\",\"founder_address\":\"bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\",\"founder_inbox_pubkey\":\"f3611e488c587c6186984424dca26793418afed32252f1be31bae2f984e48d91\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[],\"moderators\":[],\"title\":\"Quay, without O\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1792195200,\"supersedes\":\"38de55429342e38343c3e0704c9c5374e12a43135586589e587634ccbdf4a397\"}",
+        "id": "04cb45e5d50f5569f8250b5d30b139418043c21ad5b55457564e3315aa6fecb0",
+        "sig": "e14ba8caecb6f87c917a517f7e44386645db95c88c89821157a10686dfc1c8aed1b10bec4f1f51e777b1f9a45b13958c891deefdce5b113ee5c4b30a37f9cc26"
+      },
+      "QF1_copy_by_founder_KQ1": {
+        "pubkey": "776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff",
+        "created_at": 1792195140,
+        "kind": 30110,
+        "tags": [
+          [
+            "d",
+            "oc-lock-chat-ch:38de55429342e38343c3e0704c9c5374e12a43135586589e587634ccbdf4a397"
+          ],
+          [
+            "t",
+            "0fb2e1405a65014c96d1b20dc90d011c558d30bd71a52a9a87b1e0da13a7c8d5"
+          ],
+          [
+            "s",
+            "70a372f7646b9cf967050107ede12ef97057eab385967165c0a01173fe9b19c5"
+          ],
+          [
+            "descriptor_id",
+            "38de55429342e38343c3e0704c9c5374e12a43135586589e587634ccbdf4a397"
+          ],
+          [
+            "binding",
+            "{\"kind\":30078,\"tags\":[[\"d\",\"oc-lock:device:bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\"],[\"addr\",\"bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\"],[\"device_id\",\"6a21bc700bbb329fa91bc1ed39d96853\"],[\"device_pk\",\"c4921b553eb5e6debc93f3df24790c088354aeca1f0df53785360bf7cdfbbb54\"],[\"alg\",\"x25519\"],[\"binding_sig\",\"AkgwRQIhAK2trHZVQdSGDaUiLsqYP8oaf2Z7SKg2hQezsiRYc3uJAiBYDdMgbz+bmpGK7sco+PmutTDvRjzMwNL3lC8NDMK3pAEhAtXg6dcagEkRiiI8bpazHJ2QpkLf6GpmtQ+SlIfeHpW5\"]],\"content\":\"oc-lock:device-bind:v3\\naddress: bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\\ndevice_pk: c4921b553eb5e6debc93f3df24790c088354aeca1f0df53785360bf7cdfbbb54\\nnostr_pk: 776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff\\ndevice_id: 6a21bc700bbb329fa91bc1ed39d96853\\ncreated_at: 2026-10-04T00:03:00.000Z\\n\",\"created_at\":1791072180,\"pubkey\":\"776617bfa230033d3d4cde196939b782142ac69434c3a594f235c8a45c096dff\",\"id\":\"bffedff18926eaff7a3f0558e31149ca40de97e011f9c0d45ffad7c024cbe3f1\",\"sig\":\"6b5fa5a52c3e69b7587bfac8b47f947f8f404a4cb69b09d4f992f703b82c0a99d875821dae55970ec34383a7a88f6db3aa17589fc81095bab7e5c2a7b314c008\"}"
+          ]
+        ],
+        "content": "{\"v\":1,\"channel_id\":\"0fb2e1405a65014c96d1b20dc90d011c558d30bd71a52a9a87b1e0da13a7c8d5\",\"slug\":\"quay\",\"founder_address\":\"bc1q9y73fdquccaf4src48wsa77ekuqal5tcccgswq\",\"founder_inbox_pubkey\":\"f3611e488c587c6186984424dca26793418afed32252f1be31bae2f984e48d91\",\"read\":\"public\",\"encryption\":null,\"write\":{\"policy\":\"founder\",\"utxo_floor_confs\":0,\"utxo_floor_sats\":0,\"allowlist_root\":null,\"rooted\":false},\"admins\":[\"bc1q8azrx3kj0ewmhjhjd6a8qn2vrkt5gnmrhyzf5p\"],\"moderators\":[],\"title\":\"Quay, O again\",\"description\":\"\",\"avatar\":null,\"rules\":null,\"directory_opt_in\":false,\"created_at\":1792022400,\"supersedes\":\"70a372f7646b9cf967050107ede12ef97057eab385967165c0a01173fe9b19c5\"}",
+        "id": "f29de342fc3b82667230ba35d68a3cda4a47ae0a962c022e5f98430fa7325b37",
+        "sig": "c56184ff6c1857181c68a401a452db739fb4ef0e4c10bb58bb421144ce9049e69da5eb5d5d7c07e8c4b726f2970286d74e3a936b2b6fd78a9d732e7a54e76ac3"
       }
     },
     "descriptor_ids": {
@@ -3176,7 +3300,10 @@
       "QH2_by_O_KO2": "4a9038210f6058c6e38ccfb9c46ab642f36e38e6f0e33d31f98c29f1b1c7cf7a",
       "QH1_copy_by_founder_KQ0": "b6ad2925a74325631b2150cd298e19a1a9b8d18e7cf85c152d933df545905779",
       "QW_removes_O_by_KQ0": "993912067060e8489558238aaf9133833ba79c9f22b839419ed347f62f15af09",
-      "QE1_copy_on_load_by_founder_KQ0": "7e34836267426882ed160d26b16bab27de0cf82cb038414a4f420a775c2934ec"
+      "QE1_copy_on_load_by_founder_KQ0": "7e34836267426882ed160d26b16bab27de0cf82cb038414a4f420a775c2934ec",
+      "QVA_keeps_O_by_KQ0": "726a89aa787fd781d5613e36cc261c5bf0e045b7c04170a9d453adc813d7396a",
+      "QVB_removes_O_by_KQ1": "c1d80d970d843c381ea0d2a745f509077e71e9008b28a04a2e9cf77b6243324b",
+      "QF1_copy_by_founder_KQ1": "38de55429342e38343c3e0704c9c5374e12a43135586589e587634ccbdf4a397"
     },
     "jwks_rotated": {
       "keys": [
@@ -4159,6 +4286,122 @@
         "bind_O_KO",
         "bind_O_KO2",
         "revoke_O_KO"
+      ],
+      "expected": {
+        "tip": "QV_removes_O_by_KQ0",
+        "epochs": 3,
+        "status": "active",
+        "admins": []
+      }
+    },
+    {
+      "name": "two founder devices with no founder copies, each on one of the admin's two forks from the genesis: the later version at equal depth, device B's removal of the admin, is the tip",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QVA_keeps_O_by_KQ0",
+        "QF1_by_O_KO2",
+        "QVB_removes_O_by_KQ1"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2",
+        "bind_Q_KQ1"
+      ],
+      "expected": {
+        "tip": "QVB_removes_O_by_KQ1",
+        "epochs": 3,
+        "status": "active",
+        "admins": []
+      }
+    },
+    {
+      "name": "device A's copy of the admin's edit under its own earlier version ranks that branch as the founder's and overrules device B's later removal of the admin: a copy that changes the tip is a decision, so a client makes one on load only when its user confirms it",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QE1_copy_on_load_by_founder_KQ0",
+        "QVA_keeps_O_by_KQ0",
+        "QF1_by_O_KO2",
+        "QVB_removes_O_by_KQ1"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2",
+        "bind_Q_KQ1"
+      ],
+      "expected": {
+        "tip": "QVA_keeps_O_by_KQ0",
+        "epochs": 3,
+        "status": "active",
+        "admins": [
+          "admin_O"
+        ]
+      }
+    },
+    {
+      "name": "with each founder device's copy of what its own version stands on, published with it, both versions at the fork rank as the founder's and the tip order decides: device B's later removal of the admin",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QE1_copy_by_founder_KQ0",
+        "QVA_keeps_O_by_KQ0",
+        "QF1_by_O_KO2",
+        "QF1_copy_by_founder_KQ1",
+        "QVB_removes_O_by_KQ1"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2",
+        "bind_Q_KQ1"
+      ],
+      "expected": {
+        "tip": "QVB_removes_O_by_KQ1",
+        "epochs": 3,
+        "status": "active",
+        "admins": []
+      }
+    },
+    {
+      "name": "with no revocation, an admin's fork from the genesis of the same length as the founder's branch, dated later, wins when the founder signed neither version at that fork",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QV_removes_O_by_KQ0",
+        "QF1_by_O_KO2",
+        "QF2_by_O_KO2"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2"
+      ],
+      "expected": {
+        "tip": "QF2_by_O_KO2",
+        "epochs": 3,
+        "status": "active",
+        "admins": [
+          "admin_O"
+        ]
+      }
+    },
+    {
+      "name": "with the founder's copy of the admin's edit, the founder's branch overrules the admin's fork of the same length dated later",
+      "versions": [
+        "QG_by_KQ0",
+        "QE1_by_O_KO",
+        "QE1_copy_by_founder_KQ0",
+        "QV_removes_O_by_KQ0",
+        "QF1_by_O_KO2",
+        "QF2_by_O_KO2"
+      ],
+      "relay_records": [
+        "bind_Q_KQ0",
+        "bind_O_KO",
+        "bind_O_KO2"
       ],
       "expected": {
         "tip": "QV_removes_O_by_KQ0",
