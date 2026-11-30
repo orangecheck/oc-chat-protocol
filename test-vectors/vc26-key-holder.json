@@ -1,0 +1,474 @@
+{
+  "description": "The key holder (SPEC §0, from 0.7.0), for a reader that applies OC Lock SPEC §3.5's key-holder step: a refused address binds no key, and an unread one is a read with no answer, never a refusal. Directory resolution over vc24's first case, the step-up over vc18's bound record, and a utxo-floor post's control_sig judged with madeAfter its anchor block (§8.3.3 (5)).",
+  "spec": "SPEC §0, §8.2.5 step 4, §8.3.3 (5), §8.6",
+  "key_holder_check": {
+    "directory": {
+      "description": "Cases in vc24's form (its inputs: tip, floor and bounds). bound_keys is what each address's BIP-322 records bind, as in vc24; key_holder is the verdict a reader that checks key holders gets for the address. Refused, the binding binds no key; unread, the binding read has no answer.",
+      "inputs": {
+        "tip": 930000,
+        "floor": {
+          "dir_floor_confs": 144,
+          "dir_floor_sats": 1,
+          "dir_repoint_blocks": 1008
+        },
+        "bounds": {
+          "binding_reads": 256,
+          "coin_reads": 64,
+          "audit_binding_reads": 64,
+          "audit_coin_reads": 16
+        }
+      },
+      "cases": [
+        {
+          "name": "first claimant's key holder accepted",
+          "why": "A taken-over address is accepted with no evidence: the first anchored claim holds, as in vc24.",
+          "addresses": {
+            "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8": {
+              "binding": "answered",
+              "bound_keys": [
+                "ka"
+              ],
+              "key_holder": {
+                "keys_vector": "ks02",
+                "evidence": {},
+                "verdict": {
+                  "accept": true,
+                  "reason": "ambiguous_window"
+                }
+              }
+            },
+            "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh": {
+              "binding": "answered",
+              "bound_keys": [
+                "kb"
+              ],
+              "key_holder": {
+                "keys_vector": "ks06",
+                "evidence": {},
+                "verdict": {
+                  "accept": true,
+                  "reason": "unbound"
+                }
+              }
+            }
+          },
+          "records": [
+            {
+              "kind": "listing",
+              "address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+              "key": "ka",
+              "created_at": 1790000000,
+              "claim_id": "1d16dc93597d32307caec3be496c16c09c8d6b4caf6574f01c42af2d7044bec9",
+              "anchor": 925000,
+              "coin": {
+                "confirmed_at": 924700,
+                "value": 50000,
+                "spend": null
+              },
+              "source": "directory"
+            },
+            {
+              "kind": "listing",
+              "address": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+              "key": "kb",
+              "created_at": 1790000000,
+              "claim_id": "d243431a8700ddbdd661a1ad6a18d4cc413164b366976af814d48ff017262913",
+              "anchor": 925002,
+              "coin": {
+                "confirmed_at": 875000,
+                "value": 900000000,
+                "spend": null
+              },
+              "source": "directory"
+            }
+          ],
+          "expected": {
+            "result": "holds",
+            "holder": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+            "reads": [
+              "binding bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+              "coin 1d16dc93597d"
+            ]
+          }
+        },
+        {
+          "name": "first claimant's key holder refused",
+          "why": "orangecheck holds the first address's key, so its binding binds no key and its listing belongs to nobody (§0, §8.2.5 step 3). The walk goes on, and the later claim holds.",
+          "addresses": {
+            "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8": {
+              "binding": "answered",
+              "bound_keys": [
+                "ka"
+              ],
+              "key_holder": {
+                "keys_vector": "ks01",
+                "evidence": {},
+                "verdict": {
+                  "accept": false,
+                  "reason": "orangecheck_held"
+                }
+              }
+            },
+            "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh": {
+              "binding": "answered",
+              "bound_keys": [
+                "kb"
+              ],
+              "key_holder": {
+                "keys_vector": "ks06",
+                "evidence": {},
+                "verdict": {
+                  "accept": true,
+                  "reason": "unbound"
+                }
+              }
+            }
+          },
+          "records": [
+            {
+              "kind": "listing",
+              "address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+              "key": "ka",
+              "created_at": 1790000000,
+              "claim_id": "1d16dc93597d32307caec3be496c16c09c8d6b4caf6574f01c42af2d7044bec9",
+              "anchor": 925000,
+              "coin": {
+                "confirmed_at": 924700,
+                "value": 50000,
+                "spend": null
+              },
+              "source": "directory"
+            },
+            {
+              "kind": "listing",
+              "address": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+              "key": "kb",
+              "created_at": 1790000000,
+              "claim_id": "d243431a8700ddbdd661a1ad6a18d4cc413164b366976af814d48ff017262913",
+              "anchor": 925002,
+              "coin": {
+                "confirmed_at": 875000,
+                "value": 900000000,
+                "spend": null
+              },
+              "source": "directory"
+            }
+          ],
+          "expected": {
+            "result": "holds",
+            "holder": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+            "reads": [
+              "binding bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+              "binding bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+              "coin d243431a8700"
+            ]
+          }
+        },
+        {
+          "name": "first claimant's key holder unread",
+          "why": "The first address's key-holder records were read short of the floor: a binding read with no answer (§8.2.5 step 4). Passing over the claim would hand the handle to the later claimant, so the walk stops.",
+          "addresses": {
+            "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8": {
+              "binding": "answered",
+              "bound_keys": [
+                "ka"
+              ],
+              "key_holder": {
+                "keys_vector": "ks07",
+                "keys_case": 0,
+                "evidence": {},
+                "verdict": {
+                  "accept": false,
+                  "reason": "unread"
+                }
+              }
+            },
+            "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh": {
+              "binding": "answered",
+              "bound_keys": [
+                "kb"
+              ],
+              "key_holder": {
+                "keys_vector": "ks06",
+                "evidence": {},
+                "verdict": {
+                  "accept": true,
+                  "reason": "unbound"
+                }
+              }
+            }
+          },
+          "records": [
+            {
+              "kind": "listing",
+              "address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+              "key": "ka",
+              "created_at": 1790000000,
+              "claim_id": "1d16dc93597d32307caec3be496c16c09c8d6b4caf6574f01c42af2d7044bec9",
+              "anchor": 925000,
+              "coin": {
+                "confirmed_at": 924700,
+                "value": 50000,
+                "spend": null
+              },
+              "source": "directory"
+            },
+            {
+              "kind": "listing",
+              "address": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+              "key": "kb",
+              "created_at": 1790000000,
+              "claim_id": "d243431a8700ddbdd661a1ad6a18d4cc413164b366976af814d48ff017262913",
+              "anchor": 925002,
+              "coin": {
+                "confirmed_at": 875000,
+                "value": 900000000,
+                "spend": null
+              },
+              "source": "directory"
+            }
+          ],
+          "expected": {
+            "result": "E_DIR_UNRESOLVED",
+            "holder": null,
+            "reads": [
+              "binding bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8"
+            ]
+          }
+        },
+        {
+          "name": "first claimant's records refuse it",
+          "why": "The records refuse the first address (unresolved): as refused, the later claim holds.",
+          "addresses": {
+            "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8": {
+              "binding": "answered",
+              "bound_keys": [
+                "ka"
+              ],
+              "key_holder": {
+                "keys_vector": "ks08",
+                "keys_case": 0,
+                "evidence": {},
+                "verdict": {
+                  "accept": false,
+                  "reason": "unresolved"
+                }
+              }
+            },
+            "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh": {
+              "binding": "answered",
+              "bound_keys": [
+                "kb"
+              ],
+              "key_holder": {
+                "keys_vector": "ks06",
+                "evidence": {},
+                "verdict": {
+                  "accept": true,
+                  "reason": "unbound"
+                }
+              }
+            }
+          },
+          "records": [
+            {
+              "kind": "listing",
+              "address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+              "key": "ka",
+              "created_at": 1790000000,
+              "claim_id": "1d16dc93597d32307caec3be496c16c09c8d6b4caf6574f01c42af2d7044bec9",
+              "anchor": 925000,
+              "coin": {
+                "confirmed_at": 924700,
+                "value": 50000,
+                "spend": null
+              },
+              "source": "directory"
+            },
+            {
+              "kind": "listing",
+              "address": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+              "key": "kb",
+              "created_at": 1790000000,
+              "claim_id": "d243431a8700ddbdd661a1ad6a18d4cc413164b366976af814d48ff017262913",
+              "anchor": 925002,
+              "coin": {
+                "confirmed_at": 875000,
+                "value": 900000000,
+                "spend": null
+              },
+              "source": "directory"
+            }
+          ],
+          "expected": {
+            "result": "holds",
+            "holder": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+            "reads": [
+              "binding bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+              "binding bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+              "coin d243431a8700"
+            ]
+          }
+        }
+      ]
+    },
+    "step_up": {
+      "description": "vc18's bound case (its inputs and lookup), with the key_holder verdict for its address.",
+      "inputs": "vc18-session-step-up.json inputs",
+      "cases": [
+        {
+          "name": "bound, no key-holder record",
+          "records_by_author": [
+            "bind_record"
+          ],
+          "records_by_address": [
+            "bind_record"
+          ],
+          "key_holder": {
+            "keys_vector": "ks06",
+            "evidence": {},
+            "verdict": {
+              "accept": true,
+              "reason": "unbound"
+            }
+          },
+          "expected": {
+            "display": "verified",
+            "address": "bc1qwa3q3pj8qc0jmr0593vyu43xed63urentcdxc3"
+          },
+          "why": "vc18's bound case: plain Bitcoin."
+        },
+        {
+          "name": "bound, taken over",
+          "records_by_author": [
+            "bind_record"
+          ],
+          "records_by_address": [
+            "bind_record"
+          ],
+          "key_holder": {
+            "keys_vector": "ks02",
+            "evidence": {},
+            "verdict": {
+              "accept": true,
+              "reason": "ambiguous_window"
+            }
+          },
+          "expected": {
+            "display": "verified",
+            "address": "bc1qwa3q3pj8qc0jmr0593vyu43xed63urentcdxc3"
+          },
+          "why": "Accepted with no evidence."
+        },
+        {
+          "name": "bound, key held by orangecheck",
+          "records_by_author": [
+            "bind_record"
+          ],
+          "records_by_address": [
+            "bind_record"
+          ],
+          "key_holder": {
+            "keys_vector": "ks01",
+            "evidence": {},
+            "verdict": {
+              "accept": false,
+              "reason": "orangecheck_held"
+            }
+          },
+          "expected": {
+            "display": "session"
+          },
+          "why": "KEY-HOLDER §8 refuses the bind: no step-up."
+        },
+        {
+          "name": "bound, key holder unread",
+          "records_by_author": [
+            "bind_record"
+          ],
+          "records_by_address": [
+            "bind_record"
+          ],
+          "key_holder": {
+            "keys_vector": "ks07",
+            "keys_case": 0,
+            "evidence": {},
+            "verdict": {
+              "accept": false,
+              "reason": "unread"
+            }
+          },
+          "expected": {
+            "display": "session"
+          },
+          "why": "Not stepped up while the read is short; the receiver MAY re-label the message once it completes (§8.6)."
+        }
+      ]
+    },
+    "control_sig": {
+      "description": "A utxo-floor post whose write_proof clears (1)-(4), anchor_block_height 977200, its control_sig judged for the UTXO's address with madeAfter that height.",
+      "anchor_block_height": 977200,
+      "cases": [
+        {
+          "keys_vector": "ks06",
+          "evidence": {
+            "madeAfter": 977200
+          },
+          "verdict": {
+            "accept": true,
+            "reason": "unbound"
+          },
+          "expected": {
+            "outcome": "ACCEPT"
+          },
+          "why": "A coin's address with no key-holder record: a wallet, plain Bitcoin."
+        },
+        {
+          "keys_vector": "ks02",
+          "evidence": {
+            "madeAfter": 977200
+          },
+          "verdict": {
+            "accept": true,
+            "reason": "after_takeover"
+          },
+          "expected": {
+            "outcome": "ACCEPT"
+          },
+          "why": "Taken over, and the post commits to a block above the takeover's anchor: after_takeover."
+        },
+        {
+          "keys_vector": "ks01",
+          "evidence": {
+            "madeAfter": 977200
+          },
+          "verdict": {
+            "accept": false,
+            "reason": "orangecheck_held"
+          },
+          "expected": {
+            "outcome": "REJECT",
+            "error_code": "E_CHAN_FLOOR"
+          },
+          "why": "orangecheck holds the key: (5) fails."
+        },
+        {
+          "keys_vector": "ks07",
+          "keys_case": 0,
+          "evidence": {
+            "madeAfter": 977200
+          },
+          "verdict": {
+            "accept": false,
+            "reason": "unread"
+          },
+          "expected": {
+            "outcome": "UNCHECKED"
+          },
+          "why": "Unread: the post is unchecked. It does not render and is not E_CHAN_FLOOR."
+        }
+      ]
+    },
+    "note": "Judging needs each address's key-holder records, so the vector supplies each verdict OC Attest KEY-HOLDER.md §8 gives, as other family vectors supply a wallet link's verdict. keys_vector (with keys_case where that vector holds several inputs) names the vector in oc-packages keys/test-vectors/keys-v1.json whose records give it, so a checker can recompute it. Addresses, keys and heights here are labels: the verdict, not the label, decides."
+  }
+}

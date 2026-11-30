@@ -4,6 +4,11 @@ All notable changes to the OC Chat protocol.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added — 2026-11-30
+- **§0, §7.3, §8.2.5, §8.3.2, §8.3.3, §8.6, the key holder.** A reader that applies OC Lock SPEC §3.5's key-holder step (OC Lock 2.7.0, under OC Attest `KEY-HOLDER.md` 1.0-draft-14 §8, a proposal) binds no inbox key of an address whose binds it refuses, and none yet while the key holder could not be read. The directory, a post's author, a descriptor's `binding` and the step-up all read binds through §0, so all inherit it. An unread key holder is a read with no answer, never a refusal: the directory walk stops with `E_DIR_UNRESOLVED` rather than pass over a claim, a post is unchecked rather than `E_CH_UNAUTHORIZED`, and a channel whose standing turns on a copy whose signer could not be judged is unchecked rather than resolved to an earlier version. A `utxo-floor` post's `control_sig` is judged with `madeAfter` its anchor block, a refusal being `E_CHAN_FLOOR`. A beacon releases nothing to a sign-in it refuses or leaves unread. The step-up names an address only on a bind it accepts. A reader that skips the step MUST NOT report a key holder as checked. §9 and §11 say the same. Vector `vc26`.
+
 ## [0.6.0] — 2026-11-29
 
 Channel resolution changes: a reader of this version can resolve a channel to an earlier version than a 0.5.0 reader does. Messages, queues and the directory are unchanged.

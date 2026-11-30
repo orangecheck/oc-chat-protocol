@@ -16,7 +16,7 @@ The **normative protocol specification**. Prose + fixtures only; no code.
 | [`PROTOCOL.md`](./PROTOCOL.md) | Narrative walkthrough — six flows with diagrams. |
 | [`WHY.md`](./WHY.md) | Hypothesis-by-hypothesis rationale, including the Ed25519 substitution test run out loud on the seal. |
 | [`SECURITY.md`](./SECURITY.md) | Threat model and attack scenarios. |
-| [`test-vectors/`](./test-vectors/) | 25 reproducible fixtures (`vc01`–`vc25`), including `vc04` proving re-wrap `id`/tag stability. |
+| [`test-vectors/`](./test-vectors/) | 26 reproducible fixtures (`vc01`–`vc26`), including `vc04` proving re-wrap `id`/tag stability. |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Version history. |
 
 ## The three modes
