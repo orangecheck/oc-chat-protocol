@@ -1,6 +1,6 @@
-# oc chat — specification (v0.6.0)
+# oc chat — specification (v0.7.0)
 
-**Version:** 0.6.0 (2026-11-29). Every version is in [`CHANGELOG.md`](./CHANGELOG.md).
+**Version:** 0.7.0 (2026-12-02). Every version is in [`CHANGELOG.md`](./CHANGELOG.md).
 **Status:** before 1.0, a minor version can change the wire, and the CHANGELOG says when it does.
 
 OC Chat is a **mode of OC Lock**, not a new verb. It extends the OC Lock v2 envelope ([`oc-lock-protocol/SPEC.md`](https://github.com/orangecheck/oc-lock-protocol/blob/main/SPEC.md)) with two `kind` values and a thin threading / postage / seal layer. The base cryptography (X25519 ECDH + HKDF-SHA256 + AES-256-GCM, RFC 8785 canonicalization, BIP-322 identity binding) is **unchanged and not restated here** — read the OC Lock spec first.
@@ -15,7 +15,7 @@ This document uses the key words MUST, MUST NOT, SHOULD, MAY per [RFC 2119](http
 - `addr` — a Bitcoin address; the user's identity (OC Lock SPEC §2).
 - A **device record** — a kind-30078 Nostr event binding an X25519 `device_pk` to `addr` via BIP-322 (OC Lock SPEC §3).
 - An **inbox key is bound to `addr`** only as OC Lock SPEC §3.4 authorizes it: a v3 record binds its signed `nostr_pk`; a v2 record binds its `event.pubkey` only while it is the sole pubkey carrying that `(addr, device_id)` and no v3 record exists for it, and from 2027-01-21T00:00:00Z by the reader's clock binds no key at all (OC Lock 2.3.0). Publishers MUST emit v3 records. A BIP-322-valid revocation seen on any relay retires every bind of that `device_id` whose signed `created_at` is not later than its signed `revoked_at` (OC Lock SPEC §3.5 and LIFECYCLE §1.1, from OC Lock 2.1.0), whichever Nostr key carried either record, even while another relay still serves the bind. A bind dated later than the reader's clock plus a skew allowance is not live yet, and a revocation is dated no earlier than the latest `created_at` among that device's binds (OC Lock 2.2.0). A `did:oc` session device is bound as §8.6 specifies.
-- **The key holder (0.7.0).** A reader that applies OC Lock SPEC §3.5's key-holder step (OC Lock 2.7.0, under OC Attest [KEY-HOLDER.md](https://github.com/orangecheck/oc-attest-protocol/blob/main/KEY-HOLDER.md) 1.0-draft-14 §8, a proposal) binds no inbox key of an address whose binds that step refuses, and binds none yet while it could not read the address's key holder. Every place this spec reads a bind inherits it: the directory (§8.2.2 (2)), a post's author (§8.3.2 (1)), a descriptor's `binding` (§8.3.1) and the step-up (§8.6). An unread key holder is a read with no answer there, never a refusal. A reader that skips the step MUST NOT report a key holder as checked.
+- **The key holder (0.7.0).** A reader that applies OC Lock SPEC §3.5's key-holder step (OC Lock 2.7.0, under OC Attest [KEY-HOLDER.md](https://github.com/orangecheck/oc-attest-protocol/blob/main/KEY-HOLDER.md) 1.0 §8) binds no inbox key of an address whose binds that step refuses, and binds none yet while it could not read the address's key holder. Every place this spec reads a bind inherits it: the directory (§8.2.2 (2)), a post's author (§8.3.2 (1)), a descriptor's `binding` (§8.3.1) and the step-up (§8.6). An unread key holder is a read with no answer there, never a refusal. A reader that skips the step MUST NOT report a key holder as checked.
 
 ## 1. What OC Chat adds
 
