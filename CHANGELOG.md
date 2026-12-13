@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **§10 and §14.** Kind 30112, the seal anchor descriptor, is specified and not shipped in v0: a v0 seal rides inside the ciphertext (§7.6), and v0 publishes no 30112 event. The kind and its `oc-lock-chat-seal:` namespace stay claimed. No wire change.
+
 ## [0.7.0] — 2026-12-02
 
 Binds read under the key holder: a reader that applies OC Lock 2.7.0's key-holder step binds no inbox key of an address whose binds it refuses. A reader that skips it reads as a 0.6.0 reader does. Messages, queues and the wire are unchanged.
