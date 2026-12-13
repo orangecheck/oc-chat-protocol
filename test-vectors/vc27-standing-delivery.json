@@ -1,0 +1,572 @@
+{
+  "description": "Standing delivery, the dead-man's-switch (SPEC §7.7), over the v0 seal profile (§7.6). One author arms a sealed message to a recipient under a standing_id, then checks in twice, each check-in re-sealing the same text to a later unlock_block under the same standing_id, and once more with a shorter interval, to an unlock_block below the one before it; a second standing delivery to the same recipient has its own standing_id. Every check-in is a real v0 message as a client sends it: the ChatPayload {v, env, sig, pk}, where env is a base OC Lock identity envelope with hint oc-chat/v1 sealed to the recipient's device, and sig is the author device's BIP-340 signature over env.id. The standing_id rides inside the seal block of the encrypted ChatBody and nowhere in the clear. Among the check-ins of one standing_id only the one with the highest unlock_block opens, once chain_tip >= unlock_block + confirmations; a superseded one never opens. Delivering an older check-in again, in any order, does not lower the deadline; a later check-in raises it; a dropped latest check-in leaves the one before it to open at its own deadline. The max unlock_block is live, not the check-in sent last: one sent after it to a lower unlock_block is superseded too. A single arm is at most 4320 blocks out.",
+  "spec": "SPEC §7.7, §7.6",
+  "inputs": {
+    "author": {
+      "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+      "device_id": "vc27-author-phone",
+      "device_pk": "2a17d56279a9c330827afa45af86f4b376bb1b547de2886b106940fcc0172442",
+      "nostr_pk": "068b53634d10ac753a03b5b53fbcd32be5db74078f2e167f48cb6337653a46fd"
+    },
+    "recipient": {
+      "address": "bc1qnyqlznegr5w4xdakfkt877z887y9vvx8h9p96d",
+      "device_id": "vc27-recipient-laptop",
+      "device_pk": "29f633ab101834b72c07d240d912e3223d6150d5d02d998b375015809f389c17",
+      "device_sk": "9f496b7aebd34b29c9975b55d5c04ca65b7f504afd9f91887caeda27d8dec507"
+    },
+    "check_ins": [
+      {
+        "label": "arm",
+        "tip": 900000,
+        "now_ms": 1748736000000,
+        "reveal_hex": "4d4412cce5713a99805f4d54238ad2034e5537c97cd8b50aeaf902f62b3c45ee",
+        "payload": {
+          "v": 1,
+          "env": {
+            "v": 2,
+            "kind": "identity",
+            "id": "465afa7155cef7f1476d79f43fe519d78d5ad45105f62ed6514c435befd0d179",
+            "alg": {
+              "kem": "x25519",
+              "aead": "aes-256-gcm",
+              "kdf": "hkdf-sha256"
+            },
+            "from": {
+              "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu"
+            },
+            "recipients": [
+              {
+                "address": "bc1qnyqlznegr5w4xdakfkt877z887y9vvx8h9p96d",
+                "device_id": "vc27-recipient-laptop",
+                "device_pk": "29f633ab101834b72c07d240d912e3223d6150d5d02d998b375015809f389c17",
+                "eph_pk": "f2fd5c37dc09f4ca5a109fa53ba981707df230166023d130db422900b2ea233e",
+                "wrapped_key": "kEOI5ZZfy4C5hAUfWFIUtqf3eMWukoKSH9uExLvk98aG17srDc-s0NMOc-PyepI9",
+                "nonce_kek": "bdf9ab1c459cccd52ce928ad"
+              },
+              {
+                "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+                "device_id": "vc27-author-phone",
+                "device_pk": "2a17d56279a9c330827afa45af86f4b376bb1b547de2886b106940fcc0172442",
+                "eph_pk": "32cad977e763b12b21f437581f24dc67e309f500786a09608b9a6c4d7d575e29",
+                "wrapped_key": "EDxHqmfxmi07ZHyoyIac0qoDAIj96YkJDXZtT3PkQjj_GhuTbiHntDXBQuO52zh2",
+                "nonce_kek": "b9d3bb61b1921f666fc1a1c7"
+              }
+            ],
+            "ciphertext": "elP55ydmwQtE5kyKIatKpihIf6XkbU8k65t0GgEjEQyXZmE6ztYKeX2h7I7-Ifdb4Y5vo3B3D0RuZrRWNaGNBxs0Qaov_UoBYcqPXudmCXhdEF3MISC1xXz5WdPPt36HJKsJBs8egvBdslWFVPjCYx4V--NoT5ujYVFSRGjYxQ-5JHjEEXKvobZRBzSSxOQZ_7ynsnIiR7lT6KRYuxpdESjea_bc3ctqUEnzZIiI1D9zoBaL3EibCt7OTphdi4eH3cdUSttYXE3XSWayoXBqO--NIx-cMzXvFMvhaEOcZ2sa7FVTN-arcP38sjbU3HihnTJccKc9d4rkiugiGgEzFlG4vbr-Xbl95wMeQxYHlwKoOa5Cqx9do_jORSKQ8Rb_afnTaHodVY_a2vX9RFZYZc03NbabolFZ73wcm_uLk9GFyKt0AaipYQsktg2uIKHZvs20XfRNGpl1R0CIw6UtsCHVT9D2UiGWekaqpDjhMt_jcJqKrvrYYRnivxE68BUyrvIZFXM4OuGaV1QhyYAxNTleuLqaTc_2ZBYG1g65MRyufzzZQGtMQ_xQ8hJaQUE38VeLRdpVJajCjKmlul1qaefnbD3gEwj8hc6dbR3Y2Ud5CeKhnClkpGHHMD96H7kKucyF8DwlvmWG-NBaS4hjsCXrMBiyUPucrWxuiiOPSX16gkRfS_0NvbSWJ_776CJHGKUvncTm00J2KJirG7lbYHNS8KVBJPe_YfSrIIV1QAcJuWhZ7DpVT5XfVzcy_XyLPAvdM3X3_WtTfkTOmBq0TOv_I6m4ZruurfhOTcwD9k7tGYgFSIupSUT5fogW24n_ieYp_BCmbnd0Yj2zH650AKyR7zThqDtDugbOBcPIJySfig-8DxajjZ-8ZdnHqysrueviJPQAnOp0Ng5Tx3o59BKrGAFKKN2PyKGk1ylKIyhTIL0jA1xkLuvW6iKIRjC3YiIrfVMPpBgF6HYD63ozLiXHZtJAnAI1ENDNkGBPln5LBM-F6kQ_hs_5I20IArhDVl7q-QecgHGPpMHiKKaNRAtn9yHxQIC5vY_Xk5oVyQbeIFV-4QeY5iXDhsEw3MsIfJovU0DdtT3STARUZ7WlQQC7uewtDpuroY6s-crfGZK2lygIYfg-GBJn0f5C2YH5LFIQGToZDcP2baWhuGUk_EbhaO7mDxy80hFoxV5Gx-hvYWn28Goq7gSF_KpiaOpbyMAAzqxF6-anXU3P80Ylr00fU9W21Anbt2QQ3Kr8IA-eCoRw5YGRSkxngl8VQrHIDAnNQm_oNYO97zBs4mJmtAJSSoJZ6tLqI5CDwKxsaeZ6GPGZI9Jzdtk3Z1NUZx0BKdImhj5cVU3Dr4XiQH02-a3OjGlzCgr64zfjDzdorlnhqcEwkvE1qPSr7zaURkSp-FhtEpEl8mwREgLwfE9SnbUHhPPmPK7VUDOLCXZPHKyTjkPGwG4SlHlLF_nquMN83IAAVCUVueTBx3wxkVTV9Lb1ORh-1RV-vCMGEKVr4j0_lzM4c9HcjV_KjNlcZXrLITjbC9uzBnZ46f6Lf0NIm4vPgSHZFGY_Azw92vyVxT9djQQUH9t6Vkt9-8qwVexMonyHApusF-Yr-ACF3AvAzqRKoK59jIjHMtLYz4kZAn3FUice1KeoQWEbSk8dGNnAIF5jNySq21xA44hjSdru",
+            "nonce_ct": "6eed7d7be92064636733f752",
+            "hint": "oc-chat/v1",
+            "created_at": "2025-06-01T00:00:00.000Z",
+            "expires_at": null,
+            "payment": null,
+            "sig": {
+              "alg": "bip322",
+              "pubkey": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+              "value": ""
+            }
+          },
+          "sig": "ffd50d94795e776f0e82531158a507b318057d2778a6cc095fe5274d95c755af0f91d789d73b58307017c78d3d7dfb5407ffb0dca589e506bf12f61203472fb1",
+          "pk": "068b53634d10ac753a03b5b53fbcd32be5db74078f2e167f48cb6337653a46fd"
+        }
+      },
+      {
+        "label": "other_switch",
+        "tip": 900092,
+        "now_ms": 1748791200000,
+        "reveal_hex": "c88e43224af70ffe4822f712d3ff07597747050bd3e5d8d05bcdbcfd7dd41298",
+        "payload": {
+          "v": 1,
+          "env": {
+            "v": 2,
+            "kind": "identity",
+            "id": "0c5a443d580cde5d39922bcc480a517575c521f70ee3b3e57cc07ce55fc608ea",
+            "alg": {
+              "kem": "x25519",
+              "aead": "aes-256-gcm",
+              "kdf": "hkdf-sha256"
+            },
+            "from": {
+              "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu"
+            },
+            "recipients": [
+              {
+                "address": "bc1qnyqlznegr5w4xdakfkt877z887y9vvx8h9p96d",
+                "device_id": "vc27-recipient-laptop",
+                "device_pk": "29f633ab101834b72c07d240d912e3223d6150d5d02d998b375015809f389c17",
+                "eph_pk": "5c6fb907004443ef76e1dcb0f514e1cee4e90477f449f4f545deb80356590820",
+                "wrapped_key": "3C4k6AwJYYSDV11VKtAmBXib3BrxFnirua43_krXL-VSLRM12jtoI1TYv8lKfA8J",
+                "nonce_kek": "4deea08b6ac84d40e33768a5"
+              },
+              {
+                "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+                "device_id": "vc27-author-phone",
+                "device_pk": "2a17d56279a9c330827afa45af86f4b376bb1b547de2886b106940fcc0172442",
+                "eph_pk": "d4cad44afcc6777c38d8c92c2bde11afa5a45835199b9fa22314c71cc6747f0e",
+                "wrapped_key": "rgk8LlRrmT-1ZFnkr4w9VAGybjbTF1T94HW4UYTouiRoqFcKGSRIF7bZhMpXRl-3",
+                "nonce_kek": "927ae1c860471b7628c91e60"
+              }
+            ],
+            "ciphertext": "zXWM0OxtPMdSfvVjU-eccNvuENiy1C8nO_5Dnn4DI-hDKmGH-DF7O1tEQnaA_RtTHHiD7fRhOs3L_g4nJu2lchtPkmI_LQzJVrUka3eTcUgaScbCuNL24acGz8fE4PDXyuHUxWCSjnBwX8eWqpSuZ_0B1gka3VWZpnguEhE_RWwptUIm-zI_P1w02XVkr20fgZbSEm_yjAhaT6IceOxHC3jFzECgqccrxRgdQGeXidfF_59JpJ6E3bqMA7Tcy0yFPPGi9BaPZWLu2PxExpfIw25mLcgmPEyHlkugS5xuYtKvsSAhn0fGrY4Ifnoou7k19E8q9vqtWEFOSXnOT7M1L5gCRSk_V2F7dr1bP8HYfVuCE4TtJyRG_ocNj6Ekpdkrp39U6VXWDB1LNzjKOc6oEd0MIwr8Jw_aaGT4b57UBJx7q77AX-uz-Pi7w1ck4Jav48uZwkBarU_OOK007QvxQP4_C8cYrYS0JifSNhyvLnn1whI1mKh969Vl3Do6CIf6Pc1Pd1hybUpfvf5RMajPOrJVSzp8zhUocQrIAJokan0r1fYVehysPE5EyL2Beza25Riy_hvsJ7qBK8zi503hz3_hFdOJgOCCtCbHcEvllBHOCuivgDt7vhOh4gntbbZivO59OQNJTtjga22IKuVNngIKyNJo1t5nJV-5F4km9omW3nN6j4IHKiY_MIJ2zFmXPzyQMbzuefFlfQH0azVgTF3RWESF3Pw2fDPTNHQ4QXrLC6YzeYR7i4YduFy4AWA5XWQH5TyF1uDEjWKiyLfmK5SZ02t2cDsYcTWITA4I2S34aKDC6yUyIa_DFqZwOoV-QLxDB9ZvQVH-A5poS0X3c6C2gpPg9AxTkqDQ4QbMyKHe9o7gTuVtR63s3rg5QI6Ioy98JylKX2V1r9wuuZDRtsfmuokJY_UtEbkX2Ib8yJxjsZjYgHvOV0OKxfAyefmviw3DhGMuoQ1hWCISoJ--VQBvmJtxpDtF9vL5EuvThpIsvAdqeZMndspO9Bmp_2FyQuLFHHpYyBdkc3gLBYVwLLbO9ef73vT6HvT5_dUZ-ej-xWBNAgV0UC-XVz9nLV6KII0QVruboZBe1i7Lrwr9x6HhjeMXR-DlNX3Ep7s5Tbuu1c5ApAXEcuvex8kUQmoxLFhqNje0wYKV4IsRNVLaalew3AzV-3Iuh1kkwb9ozMHwtmEG-0NrI-u-s5eIGLsoqAhdxTIX7Ug7HEH3hmGYAxQo82qL7nT28PT03jSPIxey3yW7S1T58xCv1pAE7VQFAvM1lLv_RZdPbifDcAjeq9KgoDihat9p4GMbbqMJ07hHM2VlHu8Ni7Y6E7M0fK_RVTgSLMvpI1fzA0qUpVNEQsJaWEnvE739t1vD78JYiy8nU_J-anEMMO7EEz7QY-XU27Qm23PBBbpgB5jffEP3NCADopu0i1ZOBFVY7n7g0pRVWrrm1vx87niGWP1vqjAuRZYpAC77Rt5t_TvHAxLgRQtZmwYL3AT38nfbvrkhqhjGpCSFbX10TAUSMa-W4vig-b-xEJlDD6vEwH_Gy6JGPdf826tM9wOGiF5dFfwIVnqpyNu1s2uSN7A-UXrZ9LuE_csci_0pAwWteb-YJk4vfBlSjneDLxLqkP7kLEP_y-YK7mtLc_wHYM2zV5Bf4yia-OF9YFr9po35iMmPTUxtvH6VY8UK9uk0q4tt4s5KISh_T_xP1xHtvuZ1hdoLASUGeAF3TOomlawi5bNL84a6bPbyFi86Nkp07J7zRA",
+            "nonce_ct": "ed0b3f9a2b5ddfc7bfa46114",
+            "hint": "oc-chat/v1",
+            "created_at": "2025-06-01T15:20:00.000Z",
+            "expires_at": null,
+            "payment": null,
+            "sig": {
+              "alg": "bip322",
+              "pubkey": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+              "value": ""
+            }
+          },
+          "sig": "3b2a116ac84925fc06d78c17fb3be4a8dfde36892ba150e68008c7638b5bb6ced053692394db1329c6d7438116f77d3f0300056e1de6e613d4974fc3f4747d40",
+          "pk": "068b53634d10ac753a03b5b53fbcd32be5db74078f2e167f48cb6337653a46fd"
+        }
+      },
+      {
+        "label": "check_in_1",
+        "tip": 900864,
+        "now_ms": 1749254400000,
+        "reveal_hex": "f9680517962b5d81c8215e9b32120bc1c662672988018e500cde67bbf831d45f",
+        "payload": {
+          "v": 1,
+          "env": {
+            "v": 2,
+            "kind": "identity",
+            "id": "8cd1bc59d59acafda4db5ccd62c22178bfe7148ffceb5d33db2885b27ee9b550",
+            "alg": {
+              "kem": "x25519",
+              "aead": "aes-256-gcm",
+              "kdf": "hkdf-sha256"
+            },
+            "from": {
+              "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu"
+            },
+            "recipients": [
+              {
+                "address": "bc1qnyqlznegr5w4xdakfkt877z887y9vvx8h9p96d",
+                "device_id": "vc27-recipient-laptop",
+                "device_pk": "29f633ab101834b72c07d240d912e3223d6150d5d02d998b375015809f389c17",
+                "eph_pk": "716616c513e2a8f236b674e994ca199bda34db9c38edee3a072befa6b71a3b22",
+                "wrapped_key": "gOP18pxppaX-9iAXhkp6f5SyFLm2mTZM_9ZkaYFGZ2JOtX1exPBP-48f7DUnbwTz",
+                "nonce_kek": "765198af68cac5278cc2c866"
+              },
+              {
+                "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+                "device_id": "vc27-author-phone",
+                "device_pk": "2a17d56279a9c330827afa45af86f4b376bb1b547de2886b106940fcc0172442",
+                "eph_pk": "635b7f9829a8d417530c4d21b14ab200767c3013c435f9544bbcb02ac582c63d",
+                "wrapped_key": "pbhEHQXofP6D28Vjcy28VfNdIuQ8GbIGOFG2LeFaSiJcCO36roFh1OLoTGgdHmx3",
+                "nonce_kek": "c80494e6ca226fc75037e477"
+              }
+            ],
+            "ciphertext": "nVUIqeAUf-zHhr20Frqe8yOcYcPtLJ4jYz8Dp1i9YXG6wwkXE_-ZUTSMFsrQMk5biYMvsAaGejtz-sl-Q6r54cby6dhq6aIXYNfxwoaK96y0x9CC8UWto8dxoz_UtFzty77j8DSEjH_fdNKnGhJ-ZU3mvPA22Wo8Jaq5kHbKj9domJSFqI1GqLcWS4woYT_QT6LWabt8_8sHRqKsK_8_YNKVOCUTyv37WXSLrJghqO_Y9X96ngYSTH9Hhu4AofENblKlaXcmT-H8EYOzdFbr7iSkN-yBgwOOHcGk5z1N3qJin4EpgRiczBGlVXaSgnTvs4Att5578iKFOAkB7BLZxuSEVbFMVEU4w7i-_MpcnuZLQi9S8j0i7w2ovgCUb0CqDYhPlW68cEQ9O5yYP3C19_zYGRS12REHQogUqpZZK47NvzwFdsOD-LN6anKsuO3xDt0Z-iM_o_DDoVICxyrNUg6VgZPrZJ30x0bA5YAbMQh9YxiHzetSH4rIoSLKDZPVPSzkQa7zBGekPDjFraxwyyEtHl2ddv-Bd6wIv04KIeRLQw0KcFQELR23hdEoulO4vuBa2I9jFucyYbGSrHM1oAXajiok4jgU1NoshpKoGhqUMiYmQeziEnFDwdZgdBLa28lE62s3EKrVSRnkwLRPT-asllln1r5UnF-ZugaxFuiOFPgL4f4GvDqwl5QOibOIqlRPQiNl6t4aUET6Wmr44qqG5PZgooEWUbe-aAlq6H5ZuMjH521FqmH4T7P4JeW-TCIAPWOx9ZLPtZpRIPbWt2SSQwk5rRmNhTIideb_Z0C7-8JbODf-JLI25s4e3AmFiDdorsmnPgv6CMLeSgOd2ugkbym-PKFpOA0RZvXHko8vM9Ke4DVEEkNidnmWj-0b-fswFv32FPeRZunoGrvXwQP1WaXPzJGz0GAU3H3wfqH4Q_m033mEvHHwfg4sS0j8iEwRyxptKTb7qsUlBKvqOLr-FcMCuVm4i_Mq0CZPwkA1BNiF5HZ-26_Q1t6tfzxWk0NRnRn1CC8xG7QuS3jK7Hf43FiqSWHQSMgSDUMg_7kQnMgvPa0GUEkQZSqeAe9qttkbpucazTyQ4D1-lTJscOcbrGGgz6lOw1PKRdoDKVVmTY-tDCF20re7dSBXo6oIo8c8mdgcSoIU0AWPm9WGxWtcHoKx7mg34LpbFeWcZHpqMQclR_XuTsmKRRX7wKl4unDCYdGInr3CUeED3njrPFLdjAXT2cKWE747spOcryj6cdCWA0fMpH8F170Ay4b-Ir8sFMdzr6U0ftL16GIptQeDj-1euMsiD6dW5H9NHUoiVBqDUD64DRPL8-uX3G5PLtkGXBWkTNTwaoKOfQwwpMP1105C6JbsW9Xc5r76-yQOYWzk-X_gOz1Cfz8vSZpAXkxvBKCbkg8lBl6NcO24iuv_ZYDf0HA4xosvIH25g_WLQ_LD3ftF3nWAKdFkcvVjP64WGZc3TVY8QCYjnWA0-4i845dGm5I1Yt8lJSNvSOat-ymOfawn7ZKudovOGkLFqQNSupUzvJNMapyqblHGrLBVtSLXU-8UBxnaNRGYHa_muRP7B-l184E1GBmJnm9h0KBzvuVgRvVIfvJeMmnrjvWZFuWMDjyaYtfOPUtvH4KLzwmVSCwQe1KdohgrFulQ_kyvw8_z5e9glCR8aIs7QXzZ8UwR-SgH-K_v8gbhww1ekrgy0kYKwmaatKKTGEwdB1xqP4CY8r8_qAHpN05kUyr1Cv05Hv6ZpPFqezA",
+            "nonce_ct": "c60f776c5e7ac735d338ff7c",
+            "hint": "oc-chat/v1",
+            "created_at": "2025-06-07T00:00:00.000Z",
+            "expires_at": null,
+            "payment": null,
+            "sig": {
+              "alg": "bip322",
+              "pubkey": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+              "value": ""
+            }
+          },
+          "sig": "b0206045d14923bfbf6dab69e6295687c7585971cec02f55c75b84a4125492026482c22e3f5a872263de72ef279e2cf7b01ea57692d99cffb5932efc0c250602",
+          "pk": "068b53634d10ac753a03b5b53fbcd32be5db74078f2e167f48cb6337653a46fd"
+        }
+      },
+      {
+        "label": "check_in_2",
+        "tip": 901728,
+        "now_ms": 1749772800000,
+        "reveal_hex": "bfc8297f7896b6d5c8e0de790613ec8ab933a9114fde8c3e75ed09e396232cd6",
+        "payload": {
+          "v": 1,
+          "env": {
+            "v": 2,
+            "kind": "identity",
+            "id": "9bf7234fd597d18dc7faf0e5c9baa2cdb4b23f712d833eaed11d4d22b3b3b5a7",
+            "alg": {
+              "kem": "x25519",
+              "aead": "aes-256-gcm",
+              "kdf": "hkdf-sha256"
+            },
+            "from": {
+              "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu"
+            },
+            "recipients": [
+              {
+                "address": "bc1qnyqlznegr5w4xdakfkt877z887y9vvx8h9p96d",
+                "device_id": "vc27-recipient-laptop",
+                "device_pk": "29f633ab101834b72c07d240d912e3223d6150d5d02d998b375015809f389c17",
+                "eph_pk": "9f776524cd919b9d7b105d20eccd8657ddf30b671fbc6efc41bbf9a924a4e839",
+                "wrapped_key": "tJ_hWXS4eucxoMOp_9T-tAOHV6aDj5ieNv5ECHh-2ssSqIFv3ZH9xYQfg127zXYL",
+                "nonce_kek": "c81df0542c37c6a72cf5255d"
+              },
+              {
+                "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+                "device_id": "vc27-author-phone",
+                "device_pk": "2a17d56279a9c330827afa45af86f4b376bb1b547de2886b106940fcc0172442",
+                "eph_pk": "8439aea44868dab295dd04163baddef79821f3ca09817bc227062fc286e7c12d",
+                "wrapped_key": "DhqVzOOncx93UEN72Bv-FWO5_mUXga0I0BUXdWZtD2Iippf_qUIhP0hUibQLiXam",
+                "nonce_kek": "86a401735861b4500fcd2087"
+              }
+            ],
+            "ciphertext": "aXoaiyhKwZBVrkFP2joslIObXYBNvUfPyxeWx9DHob4itvfQazxxB5QJRuIEalohPYSLm51JdQGrziOahsCXCgAhsZFBjHrbpOBcH0yCjnH65Uh2ZF32v6EdzZ68CWd5nwJrtcLezM-qo50qklL87gXLyLEGhQC189bBIDoCe8OYJ7xXXiO3DPScD4-ws8_s9Anc-vHKxsUxWiboFSoB2iTe-xTeGaX1qfDCkKEqZ0Wr4jFggJQA6JsrHcSOY4q5MFPbevFdB6Lg169tou7jT0AYzjLEaRf8RVLHSH5SkCS0ZeR2YDQMA5DJS_M7G7uVknhpSlVpPSqFgRT_bklzJhS8LlQBDtkQTEekb7hyXIVQjjU3s-LieBCC5EV3WjBJi2g2Kts0bHvJyReqXenLvssPjI7N1QlLbZTM73ZzNaUUafX8tZwh8M-CO2EEtqF1jMj7Mk9a2GFjKY7H9ZKTj0mtEJfiaq6WncrBomUjXI5BmbLLhtVFOOGctMiNwq7MKjMBkyyxOfs3E2iTzslEci56ITMb9GBeq_b9l-20M92Ww2Fs-BJL0Q4ha7E-pNt6UI6ehnwx4zqtOdfXjKUEzwka9fMMbCVEJYh69hbZrshsOkYoimra96oWkf2Szg63xA5D4JvR2jFEqQUXKoOOS1jROTaSZf2kXW7uKzCBf1_06H_o29cC4-RZBYzgzMAUE1D8b7FurG5nv_2F1cYcDXpUazRuCYPrYw1-gYj1H76cyaVz8Q0IAVWBf5_KGwia-3QQJlThQR1E7AQwg3En18Jsewaqumgb4hXDBri4WagNvzoUu-M-NnhHVjQ093K-TZIm6q3aznC0IuwKNvvMDy5EjpsPti9MLoPb3WbWN8OC8i16Rk71hyPPa-O9drYT2BbF-BsETm4bZhUmGfxB34Q890NCSzPs0TNLYpEvYqm3neMYV53cEZ44KhOz4QDdzmzKjq3IrYwEJFChqSCoWkPs1LYIsa9iqDINrr_MuTn6UyztS7l1ZR3xTAVYV3AvBpPiNd6gqY86LyiVWQDwJYcSlpy5GfJ-3zlTnHtbCAR842WQoS3_0xJKqOz_rMLtttziATe-a-Pbt2tDV5r_UtkzvfZ83JXXcBWIlUzBI77JKCnI4sqx21DGpCiq6GP8f2EGLW-mMTJuyFqJXCgFLl7sGnkx1xW8HDAt0Zk43EAbsVq9POireUr8J4wEj7s5aYjF7Z82Py2KvkRdYB-VciqECnxWcmsJnnjuH2fq8lElUNSFea0JG7P04J-dT71R6l9a2F31lj_PAWA4kT-O5dSeEqFeZzCThMpvnN4hvnFIKO1hWQf5Za11wRW3ncjjiBsHYu81Za0INoWybNmyPXEUWykQtOuJvUm0EPIjfYPcNnuw3yTtSwhsV1BJeEVzoOWCEZxNFUj-aRxMnoV2sw7CIUWR8SJKgFXTUQBZYpUW2fUfo5BJJkbq9HOXGg35wLSF8RQse6miogRdLm3pf3uUmaZjd8nIr8dPvDfRp_30HUyBq79WbhpLZOpcEc1ETIZZ46uhH7y216R1MtB1YuOxZXaTCq5g0DWYZtq-fk9oGR599QaQpD12bQMVRAppOqJ44MxUxnwfSYDHFzqg93WfihJ6Fo2CDZdzClyj1QkCjPYuYBhbWN2GfDHygI_APRrdbKyph1PUCUjvBzH70cD8vVuXcmp63iyBYrEJgQ1sBjmsOZcSPhNybPv2lYueavhDdWVsu2vcAf-24unghkSoe-P_CFNLyfPEjSU",
+            "nonce_ct": "9e8efd467c6448820ea3fef3",
+            "hint": "oc-chat/v1",
+            "created_at": "2025-06-13T00:00:00.000Z",
+            "expires_at": null,
+            "payment": null,
+            "sig": {
+              "alg": "bip322",
+              "pubkey": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+              "value": ""
+            }
+          },
+          "sig": "6026ec8f798a44e83b12c814765fd210ab3154ca7ba708ebeb4847b8297483979955b8e32d1ae0b46398b23be650586ac7c93c0f5d453073c68a5eab444564b4",
+          "pk": "068b53634d10ac753a03b5b53fbcd32be5db74078f2e167f48cb6337653a46fd"
+        }
+      },
+      {
+        "label": "shorter_check_in",
+        "tip": 902000,
+        "now_ms": 1749936000000,
+        "reveal_hex": "67c3cb3795c714a18f8817c5c31961c018ff14bd6e11d7c17d76f85b91808a6d",
+        "payload": {
+          "v": 1,
+          "env": {
+            "v": 2,
+            "kind": "identity",
+            "id": "fb650fb875f69a1b6c189b7df3a8081f04adbfcb150f6516957b303a6e19f077",
+            "alg": {
+              "kem": "x25519",
+              "aead": "aes-256-gcm",
+              "kdf": "hkdf-sha256"
+            },
+            "from": {
+              "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu"
+            },
+            "recipients": [
+              {
+                "address": "bc1qnyqlznegr5w4xdakfkt877z887y9vvx8h9p96d",
+                "device_id": "vc27-recipient-laptop",
+                "device_pk": "29f633ab101834b72c07d240d912e3223d6150d5d02d998b375015809f389c17",
+                "eph_pk": "ac350c9508eb620a3a245ba3a92ab2ccf8b27157791560f43ad8771df9501451",
+                "wrapped_key": "pRUkVnR-87E3BApJq4acxGDo4hwYxq7B1GwPxh7qsRq0R9mm7ma80FVAhEBAcs0f",
+                "nonce_kek": "fda90b047774c93d83655647"
+              },
+              {
+                "address": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+                "device_id": "vc27-author-phone",
+                "device_pk": "2a17d56279a9c330827afa45af86f4b376bb1b547de2886b106940fcc0172442",
+                "eph_pk": "95f5ea5bb828930a8fd4c365ba07a1c27814f39267ef7444860e515673d82349",
+                "wrapped_key": "CQhBBe3RxsDiJV9V8XM9J3QhFm3Cst0ryIGOVxEdfKam7MSXR3kHpY8k5BBCvBoR",
+                "nonce_kek": "46860ab071e070503af3c5a8"
+              }
+            ],
+            "ciphertext": "r7OizBP6h-3yQTZVfSmZ1ZPHJfUBHTXKoE1SLFHVd5lBo57AjpRVxyhmc2kYNA2e-Ozc3DohBZE5cCxvgC3H7TgN9c-euZPVWCxemXmRFZPxXAIP3-DnET2a_qcVgfh5WDmChta3MSTD4H9EGiheOOaPPdSd6j-WFPcYCB-Gu7qIhBZluzZoMZEER9kXl9SxojsvzvhRHHpmE6Y3bfOywmAZgl2JuH13Lm5IsMWRn1SZBzMueCBpwhQpuzpj02XfLoRVmj3T27IK7VDdeTSiXxAMRc_dsJdN029bsadFMClujiacPhjRDgfhMCfEwmCscfE0oJHLWqzpGi3g6A5cAFLhR-F2qLn-bWKbWS0L-1db-L_op5bMMOfmtk3qYq-GJCzp64QyoTtGNPp-xL5DDdXOVpEw4yiVPt4EkExzECexd04624PzFS0NcIEJxfcjluFrAeZshRKUNa-vk9YFIasrUpOYpGP8YABXyJnoja5Tbxe7FW2rtSThSH5Bqex3WsOezON8mKLub8pX95LoDvQYafAmGokBCR5pV7kJdLYfYd3eF-VKqSMR-vW5DfnHToKWRTBJdJkhmflhF_sFxAm879tm8l8lbiL-1N8mbIaq7-cAiguCcG5SSDyavriP68DJnzRNBOjMqL7SPkQ_MF2STyst-Frwqo2KdPGrTldr_uF3vxfMautdsApia1JnEaigBB2r4ORjiInd5nAUxGas1rFIsux0guCQopI1jkHQ2W1WFeVAeXIO5d4IQStnjpfzUJHqRyDRr-7wo8310M-6JjvBf3jWfCIckNCuY73oJRRZJQ-G2F0neBi-5QjFPAmB8Dc21vb6fWLrnPwiwC2KY4wMmTYTjqaStccu-K8K1qo1a1FvVEbR8NSLcPLYwuyS6GRr-1smS9lMNXXwI1om9hlBVZnIQNpJh0QsVCYAa-tHtqyVff8CsIvi54k4INvi48smuUUweE8kGZltFysTvJFbNfjQ_3Bwsdo2hi2UeGrZeUeIULCVHKlz2EBu_4Z5QKiJ7Y3Mo_NScUkI0To2r5Rq-ctUT2W32jG90fJAUt2KKwPaWt_Z_a_NlfrInIpqXjmYExywPBVS15f877ILmkmiZnLJkCME-MUvKM6BEviAilxOkiOPUX1nMl2fw_uV7lysGcGMS2g7j7C5qXfApUQP_bBUWbFnZ13PEE7rHqH7VSi2lwB30lbhNaTPDx6upG7ZSdGEiXMWTXuFRCog23kgSlmxDhp-zNdygIc7yx9XmiT22UXv1jbSUJkHpXYh6p-D-GtS611eLcrIxjSXgHkRK3LT-iRZNlCN05iIwQwFUXEHqqCEqsFNH9MVO_Czf28U179yLZ5DPVI97VLjB3TnAjORKBcdecUB8Lzus6MHF-HLdhMTe0_8yhe-LiWH0aDsws_JQ6IvqewLQvvkeBCTT8jRbNd3bSKH6sbgu4b_X11MkYN88ipI9JcWs-sfPjLLCLXddbeXq9qwq-qXZ6PSNeBxeB5KhiCQcaOQ-NYkSC1w-vuFrcYUUt00XIqXrN7AfdBzowhRKxNHzVfUqaLx77PaqYZ-2rZu-pJ_0dYoX5E2eLP2-uKEkqdRg2F4LAn74iDUyvYJb3bh_EK82n6ruhfIMXQKgCZf3X11geyzR5FYM53IsT98jgCby4EzKqRwlg_RK_R32kGwXZTFzbvSd2LEnjF8SNdQWRTIwIPv6JPGFcOXXXePbwbC6-VZO5z8W_L_B2JE2ceG46HAWQ9ppW-oYVJbIxA",
+            "nonce_ct": "41c1b9494e44a1e66b83b26e",
+            "hint": "oc-chat/v1",
+            "created_at": "2025-06-14T21:20:00.000Z",
+            "expires_at": null,
+            "payment": null,
+            "sig": {
+              "alg": "bip322",
+              "pubkey": "bc1q48hup34eu95gpe7meuf7u8j4dk0xjrftt50vcu",
+              "value": ""
+            }
+          },
+          "sig": "9ca65fe075e759af0c1fc521f5e313a6800b90076aaa68bdf3bac80adbd32122f1d7b5d6e73595a0a48a46213100cbe4e3708d55f2fd15efda50231501bfade7",
+          "pk": "068b53634d10ac753a03b5b53fbcd32be5db74078f2e167f48cb6337653a46fd"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "name": "a superseded deadline passes and nothing opens",
+        "received": [
+          "arm",
+          "check_in_1",
+          "check_in_2"
+        ],
+        "tip": 901873
+      },
+      {
+        "name": "the latest check-in one block before its gate",
+        "received": [
+          "arm",
+          "check_in_1",
+          "check_in_2"
+        ],
+        "tip": 902736
+      },
+      {
+        "name": "the latest check-in at its gate opens alone",
+        "received": [
+          "arm",
+          "check_in_1",
+          "check_in_2"
+        ],
+        "tip": 902737
+      },
+      {
+        "name": "older check-ins delivered again after the latest do not lower the deadline",
+        "received": [
+          "check_in_2",
+          "check_in_1",
+          "arm",
+          "check_in_1",
+          "arm"
+        ],
+        "tip": 901873
+      },
+      {
+        "name": "older check-ins delivered again after the latest, at the latest gate",
+        "received": [
+          "check_in_2",
+          "check_in_1",
+          "arm",
+          "check_in_1",
+          "arm"
+        ],
+        "tip": 902737
+      },
+      {
+        "name": "only the first arm delivered, one block before its gate",
+        "received": [
+          "arm"
+        ],
+        "tip": 901008
+      },
+      {
+        "name": "only the first arm delivered, at its gate",
+        "received": [
+          "arm"
+        ],
+        "tip": 901009
+      },
+      {
+        "name": "a later check-in delivered raises the deadline",
+        "received": [
+          "arm",
+          "check_in_1"
+        ],
+        "tip": 901009
+      },
+      {
+        "name": "the latest check-in dropped, one block before the one before it",
+        "received": [
+          "arm",
+          "check_in_1"
+        ],
+        "tip": 901872
+      },
+      {
+        "name": "the latest check-in dropped, so the one before it opens at its gate",
+        "received": [
+          "arm",
+          "check_in_1"
+        ],
+        "tip": 901873
+      },
+      {
+        "name": "another standing_id is its own group",
+        "received": [
+          "arm",
+          "check_in_1",
+          "check_in_2",
+          "other_switch"
+        ],
+        "tip": 901101
+      },
+      {
+        "name": "another standing_id is its own group, at the latest gate",
+        "received": [
+          "arm",
+          "check_in_1",
+          "check_in_2",
+          "other_switch"
+        ],
+        "tip": 902737
+      },
+      {
+        "name": "a check-in sent later to a lower unlock_block is superseded",
+        "received": [
+          "arm",
+          "check_in_1",
+          "check_in_2",
+          "shorter_check_in"
+        ],
+        "tip": 902145
+      },
+      {
+        "name": "a check-in sent later to a lower unlock_block leaves the max live",
+        "received": [
+          "arm",
+          "check_in_1",
+          "check_in_2",
+          "shorter_check_in"
+        ],
+        "tip": 902737
+      }
+    ],
+    "horizon": {
+      "max_blocks": 4320,
+      "cases": [
+        {
+          "name": "an arm 4320 blocks out",
+          "tip": 900000,
+          "unlock_block": 904320
+        },
+        {
+          "name": "an arm 4321 blocks out",
+          "tip": 900000,
+          "unlock_block": 904321
+        }
+      ]
+    }
+  },
+  "expected": {
+    "check_ins": [
+      {
+        "label": "arm",
+        "envelope_id": "465afa7155cef7f1476d79f43fe519d78d5ad45105f62ed6514c435befd0d179",
+        "standing_id": "hHkOVN6e4uPt77Xw_E3PDw",
+        "unlock_block": 901008,
+        "confirmations": 1,
+        "round": 18845812,
+        "device_sig_verifies": true,
+        "standing_id_in_clear": false,
+        "text": "If you are reading this, I stopped checking in. vc27"
+      },
+      {
+        "label": "other_switch",
+        "envelope_id": "0c5a443d580cde5d39922bcc480a517575c521f70ee3b3e57cc07ce55fc608ea",
+        "standing_id": "TGL0RtB5kkQLveLhOTSzdw",
+        "unlock_block": 901100,
+        "confirmations": 1,
+        "round": 18864212,
+        "device_sig_verifies": true,
+        "standing_id_in_clear": false,
+        "text": "A second standing delivery to the same person. vc27"
+      },
+      {
+        "label": "check_in_1",
+        "envelope_id": "8cd1bc59d59acafda4db5ccd62c22178bfe7148ffceb5d33db2885b27ee9b550",
+        "standing_id": "hHkOVN6e4uPt77Xw_E3PDw",
+        "unlock_block": 901872,
+        "confirmations": 1,
+        "round": 19018612,
+        "device_sig_verifies": true,
+        "standing_id_in_clear": false,
+        "text": "If you are reading this, I stopped checking in. vc27"
+      },
+      {
+        "label": "check_in_2",
+        "envelope_id": "9bf7234fd597d18dc7faf0e5c9baa2cdb4b23f712d833eaed11d4d22b3b3b5a7",
+        "standing_id": "hHkOVN6e4uPt77Xw_E3PDw",
+        "unlock_block": 902736,
+        "confirmations": 1,
+        "round": 19191412,
+        "device_sig_verifies": true,
+        "standing_id_in_clear": false,
+        "text": "If you are reading this, I stopped checking in. vc27"
+      },
+      {
+        "label": "shorter_check_in",
+        "envelope_id": "fb650fb875f69a1b6c189b7df3a8081f04adbfcb150f6516957b303a6e19f077",
+        "standing_id": "hHkOVN6e4uPt77Xw_E3PDw",
+        "unlock_block": 902144,
+        "confirmations": 1,
+        "round": 19073012,
+        "device_sig_verifies": true,
+        "standing_id_in_clear": false,
+        "text": "If you are reading this, I stopped checking in. vc27"
+      }
+    ],
+    "cases": [
+      {
+        "name": "a superseded deadline passes and nothing opens",
+        "opens": []
+      },
+      {
+        "name": "the latest check-in one block before its gate",
+        "opens": []
+      },
+      {
+        "name": "the latest check-in at its gate opens alone",
+        "opens": [
+          "check_in_2"
+        ]
+      },
+      {
+        "name": "older check-ins delivered again after the latest do not lower the deadline",
+        "opens": []
+      },
+      {
+        "name": "older check-ins delivered again after the latest, at the latest gate",
+        "opens": [
+          "check_in_2"
+        ]
+      },
+      {
+        "name": "only the first arm delivered, one block before its gate",
+        "opens": []
+      },
+      {
+        "name": "only the first arm delivered, at its gate",
+        "opens": [
+          "arm"
+        ]
+      },
+      {
+        "name": "a later check-in delivered raises the deadline",
+        "opens": []
+      },
+      {
+        "name": "the latest check-in dropped, one block before the one before it",
+        "opens": []
+      },
+      {
+        "name": "the latest check-in dropped, so the one before it opens at its gate",
+        "opens": [
+          "check_in_1"
+        ]
+      },
+      {
+        "name": "another standing_id is its own group",
+        "opens": [
+          "other_switch"
+        ]
+      },
+      {
+        "name": "another standing_id is its own group, at the latest gate",
+        "opens": [
+          "check_in_2",
+          "other_switch"
+        ]
+      },
+      {
+        "name": "a check-in sent later to a lower unlock_block is superseded",
+        "opens": []
+      },
+      {
+        "name": "a check-in sent later to a lower unlock_block leaves the max live",
+        "opens": [
+          "check_in_2"
+        ]
+      }
+    ],
+    "horizon": [
+      {
+        "name": "an arm 4320 blocks out",
+        "within": true
+      },
+      {
+        "name": "an arm 4321 blocks out",
+        "within": false
+      }
+    ]
+  },
+  "notes": "Open each payload.env as the recipient device (recipient.device_sk) with base OC Lock addressing, as the v0 wire is (§7.6); parse the ChatBody and read body.seal. A case lists the check-ins a relay delivered, in arrival order and with repeats; a repeat is the same envelope id, so the same check-in. Each case is a fresh recipient at one chain tip: expected.cases[].opens names every check-in that opens there. Every drand round in this vector elapsed long ago, so drand has published the signature that turns each seal.tlock into its reveal_hex; reveal_hex is given so a test can open locked_ct without the network, and with it the drand round never holds a check-in back here: only the supersession rule and the chain gate decide. Two check-ins of one standing_id at the same unlock_block are not covered: §7.7 does not say whether both open. The author device keys stay out of the vector; nostr_pk is the key each sig verifies under. The horizon is §7.6's reference cap: unlock_block - tip at most 4320 when a check-in is armed."
+}

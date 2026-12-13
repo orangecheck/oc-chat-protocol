@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Vector `vc27`.** Standing delivery (§7.7) over the v0 seal profile (§7.6): five check-ins sealed as a v0 client sends them, the `standing_id` inside the encrypted seal body. At each chain tip only the check-in with its group's max `unlock_block` opens, past the §7.6 chain gate, and a superseded one never does, whatever order the check-ins arrive in or were sent in; another `standing_id` is its own group; a single arm is at most 4320 blocks out. The wire is unchanged.
+
 ### Changed
 - **§10 and §14.** Kind 30112, the seal anchor descriptor, is specified and not shipped in v0: a v0 seal rides inside the ciphertext (§7.6), and v0 publishes no 30112 event. The kind and its `oc-lock-chat-seal:` namespace stay claimed. No wire change.
 
