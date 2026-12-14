@@ -16,7 +16,7 @@ The **normative protocol specification**. Prose + fixtures only; no code.
 | [`PROTOCOL.md`](./PROTOCOL.md) | Narrative walkthrough — six flows with diagrams. |
 | [`WHY.md`](./WHY.md) | Hypothesis-by-hypothesis rationale, including the Ed25519 substitution test run out loud on the seal. |
 | [`SECURITY.md`](./SECURITY.md) | Threat model and attack scenarios. |
-| [`test-vectors/`](./test-vectors/) | 27 reproducible fixtures (`vc01`–`vc27`), including `vc04` proving re-wrap `id`/tag stability. |
+| [`test-vectors/`](./test-vectors/) | 28 reproducible fixtures (`vc01`–`vc28`), including `vc04` proving re-wrap `id`/tag stability. |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Version history. |
 
 ## The three modes
@@ -67,7 +67,7 @@ You sign in once, with a Bitcoin wallet or with an orangecheck account. Your bro
 
 ## Status
 
-0.7.0 (2026-12-02). Before 1.0, a minor version can change the wire; [`CHANGELOG.md`](./CHANGELOG.md) says when it does. The reference web client at [chat.ochk.io](https://chat.ochk.io) speaks this wire and is in testing. [`@orangecheck/chat-core`](https://www.npmjs.com/package/@orangecheck/chat-core) is on npm.
+0.8.0 (2026-12-14). Before 1.0, a minor version can change the wire; [`CHANGELOG.md`](./CHANGELOG.md) says when it does. The reference web client at [chat.ochk.io](https://chat.ochk.io) speaks this wire and is in testing. [`@orangecheck/chat-core`](https://www.npmjs.com/package/@orangecheck/chat-core) is on npm.
 
 ## Acknowledgements
 

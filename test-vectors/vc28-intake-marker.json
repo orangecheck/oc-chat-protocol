@@ -1,0 +1,161 @@
+{
+  "description": "Intake marker (SPEC §8.3.1, §8.5). An intake channel's descriptor carries \"intake\": true; it is part of the content, so descriptor_id = SHA-256(canonical(content) + LF) covers it and each case below has its own id. A client treats a channel as an intake channel only when the version it resolves to carries the boolean true; an absent field, false or any other value is an ordinary channel. On an intake channel a source client defaults to a throwaway identity minted for that channel; on any other channel it posts as its user.",
+  "inputs": {
+    "founder_address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+    "slug": "tips",
+    "ch_salt_label": "oc-lock-chat-ch/v1:"
+  },
+  "expected": {
+    "channel_id": "d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd"
+  },
+  "cases": [
+    {
+      "name": "marked",
+      "descriptor": {
+        "v": 1,
+        "channel_id": "d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd",
+        "slug": "tips",
+        "founder_address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+        "founder_inbox_pubkey": "abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17",
+        "read": "public",
+        "encryption": null,
+        "write": {
+          "policy": "open",
+          "utxo_floor_confs": 0,
+          "utxo_floor_sats": 0,
+          "allowlist_root": null,
+          "rooted": false
+        },
+        "admins": [
+          "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8"
+        ],
+        "moderators": [],
+        "title": "Tips",
+        "description": "Send us a tip. Your post is public; our reply is private.",
+        "avatar": null,
+        "rules": null,
+        "directory_opt_in": false,
+        "created_at": 1765670400,
+        "supersedes": null,
+        "intake": true
+      },
+      "expected": {
+        "descriptor_canonical": "{\"admins\":[\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\"],\"avatar\":null,\"channel_id\":\"d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd\",\"created_at\":1765670400,\"description\":\"Send us a tip. Your post is public; our reply is private.\",\"directory_opt_in\":false,\"encryption\":null,\"founder_address\":\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\",\"founder_inbox_pubkey\":\"abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17\",\"intake\":true,\"moderators\":[],\"read\":\"public\",\"rules\":null,\"slug\":\"tips\",\"supersedes\":null,\"title\":\"Tips\",\"v\":1,\"write\":{\"allowlist_root\":null,\"policy\":\"open\",\"rooted\":false,\"utxo_floor_confs\":0,\"utxo_floor_sats\":0}}",
+        "descriptor_id": "4843dad1da4c3ce20662efabbc1ef41d2ce53a7c8f4de94502132095900601bc",
+        "is_intake": true,
+        "source_default": "throwaway"
+      }
+    },
+    {
+      "name": "unmarked",
+      "descriptor": {
+        "v": 1,
+        "channel_id": "d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd",
+        "slug": "tips",
+        "founder_address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+        "founder_inbox_pubkey": "abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17",
+        "read": "public",
+        "encryption": null,
+        "write": {
+          "policy": "open",
+          "utxo_floor_confs": 0,
+          "utxo_floor_sats": 0,
+          "allowlist_root": null,
+          "rooted": false
+        },
+        "admins": [
+          "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8"
+        ],
+        "moderators": [],
+        "title": "Tips",
+        "description": "Send us a tip. Your post is public; our reply is private.",
+        "avatar": null,
+        "rules": null,
+        "directory_opt_in": false,
+        "created_at": 1765670400,
+        "supersedes": null
+      },
+      "expected": {
+        "descriptor_canonical": "{\"admins\":[\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\"],\"avatar\":null,\"channel_id\":\"d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd\",\"created_at\":1765670400,\"description\":\"Send us a tip. Your post is public; our reply is private.\",\"directory_opt_in\":false,\"encryption\":null,\"founder_address\":\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\",\"founder_inbox_pubkey\":\"abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17\",\"moderators\":[],\"read\":\"public\",\"rules\":null,\"slug\":\"tips\",\"supersedes\":null,\"title\":\"Tips\",\"v\":1,\"write\":{\"allowlist_root\":null,\"policy\":\"open\",\"rooted\":false,\"utxo_floor_confs\":0,\"utxo_floor_sats\":0}}",
+        "descriptor_id": "c4d93f89636c5ccbd4bdf644f9bbada797e3992f61c47e3d167e3deefd22e75c",
+        "is_intake": false,
+        "source_default": "account"
+      }
+    },
+    {
+      "name": "marked_false",
+      "descriptor": {
+        "v": 1,
+        "channel_id": "d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd",
+        "slug": "tips",
+        "founder_address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+        "founder_inbox_pubkey": "abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17",
+        "read": "public",
+        "encryption": null,
+        "write": {
+          "policy": "open",
+          "utxo_floor_confs": 0,
+          "utxo_floor_sats": 0,
+          "allowlist_root": null,
+          "rooted": false
+        },
+        "admins": [
+          "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8"
+        ],
+        "moderators": [],
+        "title": "Tips",
+        "description": "Send us a tip. Your post is public; our reply is private.",
+        "avatar": null,
+        "rules": null,
+        "directory_opt_in": false,
+        "created_at": 1765670400,
+        "supersedes": null,
+        "intake": false
+      },
+      "expected": {
+        "descriptor_canonical": "{\"admins\":[\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\"],\"avatar\":null,\"channel_id\":\"d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd\",\"created_at\":1765670400,\"description\":\"Send us a tip. Your post is public; our reply is private.\",\"directory_opt_in\":false,\"encryption\":null,\"founder_address\":\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\",\"founder_inbox_pubkey\":\"abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17\",\"intake\":false,\"moderators\":[],\"read\":\"public\",\"rules\":null,\"slug\":\"tips\",\"supersedes\":null,\"title\":\"Tips\",\"v\":1,\"write\":{\"allowlist_root\":null,\"policy\":\"open\",\"rooted\":false,\"utxo_floor_confs\":0,\"utxo_floor_sats\":0}}",
+        "descriptor_id": "15163476cabbfaa2731cdb2225e30d27347be5ba89032c5e57e9fc225924aab7",
+        "is_intake": false,
+        "source_default": "account"
+      }
+    },
+    {
+      "name": "marked_string",
+      "descriptor": {
+        "v": 1,
+        "channel_id": "d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd",
+        "slug": "tips",
+        "founder_address": "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8",
+        "founder_inbox_pubkey": "abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17",
+        "read": "public",
+        "encryption": null,
+        "write": {
+          "policy": "open",
+          "utxo_floor_confs": 0,
+          "utxo_floor_sats": 0,
+          "allowlist_root": null,
+          "rooted": false
+        },
+        "admins": [
+          "bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8"
+        ],
+        "moderators": [],
+        "title": "Tips",
+        "description": "Send us a tip. Your post is public; our reply is private.",
+        "avatar": null,
+        "rules": null,
+        "directory_opt_in": false,
+        "created_at": 1765670400,
+        "supersedes": null,
+        "intake": "true"
+      },
+      "expected": {
+        "descriptor_canonical": "{\"admins\":[\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\"],\"avatar\":null,\"channel_id\":\"d80c237400c05d57fae1395d65fe6b5078f76d4392b36083736a35d58c3dd8bd\",\"created_at\":1765670400,\"description\":\"Send us a tip. Your post is public; our reply is private.\",\"directory_opt_in\":false,\"encryption\":null,\"founder_address\":\"bc1qmr7qn2t0ahj56ztpdswt54kn2r863ukd8wadj8\",\"founder_inbox_pubkey\":\"abd5c03b14d458675ee19c6da072374fddd7a77c09cf083197f018aa58613f17\",\"intake\":\"true\",\"moderators\":[],\"read\":\"public\",\"rules\":null,\"slug\":\"tips\",\"supersedes\":null,\"title\":\"Tips\",\"v\":1,\"write\":{\"allowlist_root\":null,\"policy\":\"open\",\"rooted\":false,\"utxo_floor_confs\":0,\"utxo_floor_sats\":0}}",
+        "descriptor_id": "a010e47aad8f925b44968bd0d20166f98eeed3455efd2477bf9e9596e993783c",
+        "is_intake": false,
+        "source_default": "account"
+      }
+    }
+  ],
+  "notes": "descriptor_canonical omits the trailing LF, as in vc14: descriptor_id == SHA-256(descriptor_canonical + \"\\n\"). These cases carry no signatures. Only the founder changes whether a channel is an intake channel (§8.5), a governance rule checked as a change of status is; write policy and resolution are as in vc14, vc15 and vc19."
+}
