@@ -44,8 +44,9 @@ A conforming OC Lock implementation that does not understand these kinds MUST re
 > v0 `speak-now` / `pay-to-reach` / `seal-til-block` message goes out as a base
 > OC Lock `"identity"` envelope carrying `hint: "oc-chat/v1"`, with base OC Lock
 > content addressing (recipient-INCLUSIVE `id` and AAD). §7.6 defines that
-> profile and marks it NORMATIVE — *what ships*. This table and §3 describe the
-> **upgrade target**, whose vectors are `vc03` / `vc04`.
+> profile and marks it NORMATIVE — *what ships*. The `chat` and `chat-seal` rows
+> and §3 describe the **upgrade target**, whose vectors are `vc03` / `vc04`;
+> `chat-channel` ships with v1 channels (§8.3).
 >
 > So a reader comparing the shipped wire against §2/§3 alone will conclude the
 > client is non-conformant. It is not; it conforms to §7.6. Do not "fix" the
