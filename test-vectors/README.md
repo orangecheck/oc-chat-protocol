@@ -96,7 +96,7 @@ its default and the envelope goes out as `kind: "identity"`, marked only by
 `hint: "oc-chat/v1"`. lock-core's `EnvelopeKind` is `'identity' | 'payment'`;
 it does not model `chat` or `chat-seal` at all, and all four of
 `oc-lock-protocol`'s own vectors are `identity` — they pass, so lock-core is
-correct for what it models. OC Chat's two kinds and its recipient-excluding id rule are the upgrade
+correct for what it models. OC Chat's `chat` and `chat-seal` kinds and its recipient-excluding id rule are the upgrade
 target; §7.6 is what v0 deploys. The recipient-exclusion rule exists solely to
 let a held envelope be re-keyed (§7.3), and the v0 seal never re-keys anything
 — the reveal secret is timelock-encrypted to a drand round and rides inside the

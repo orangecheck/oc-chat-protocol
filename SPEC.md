@@ -3,7 +3,7 @@
 **Version:** 0.8.0 (2026-12-14). Every version is in [`CHANGELOG.md`](./CHANGELOG.md).
 **Status:** before 1.0, a minor version can change the wire, and the CHANGELOG says when it does.
 
-OC Chat is a **mode of OC Lock**, not a new verb. It extends the OC Lock v2 envelope ([`oc-lock-protocol/SPEC.md`](https://github.com/orangecheck/oc-lock-protocol/blob/main/SPEC.md)) with two `kind` values and a thin threading / postage / seal layer. The base cryptography (X25519 ECDH + HKDF-SHA256 + AES-256-GCM, RFC 8785 canonicalization, BIP-322 identity binding) is **unchanged and not restated here** — read the OC Lock spec first.
+OC Chat is a **mode of OC Lock**, not a new verb. It extends the OC Lock v2 envelope ([`oc-lock-protocol/SPEC.md`](https://github.com/orangecheck/oc-lock-protocol/blob/main/SPEC.md)) with three `kind` values and a thin threading / postage / seal layer. The base cryptography (X25519 ECDH + HKDF-SHA256 + AES-256-GCM, RFC 8785 canonicalization, BIP-322 identity binding) is **unchanged and not restated here** — read the OC Lock spec first.
 
 This document uses the key words MUST, MUST NOT, SHOULD, MAY per [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
 
@@ -105,7 +105,7 @@ A first message that does not clear the recipient's policy is **delivered and de
 
 ### 4.3 `seal-til-block` (the timelock mode)
 
-`kind="chat-seal"` with a `seal` block (§7). **v0 (§7.6, what ships):** the reveal secret is timelock-encrypted to a drand round, and a conforming client shows the body only once it has confirmed the chain reached `seal.unlock_block`. **Upgrade target (§7.2–7.3):** the `content_key` is wrapped to a **named beacon** device, not the recipient; the beacon releases it only after the Bitcoin chain passes `seal.unlock_block`. **This is beacon-enforced policy, not Bitcoin consensus** (§7, SECURITY.md). The word "trustless" MUST NOT be used to describe a `kind="chat-seal"` envelope whose `seal.anchor` is `"beacon"`.
+`kind="chat-seal"` with a `seal` block (§7). **v0 (§7.6, what ships):** the reveal secret is timelock-encrypted to a drand round, and a conforming client shows the body only once it has confirmed `chain_tip ≥ seal.unlock_block + confirmations`. **Upgrade target (§7.2–7.3):** the `content_key` is wrapped to a **named beacon** device, not the recipient; the beacon releases it only after the Bitcoin chain passes `seal.unlock_block`. **This is beacon-enforced policy, not Bitcoin consensus** (§7, SECURITY.md). The word "trustless" MUST NOT be used to describe a `kind="chat-seal"` envelope whose `seal.anchor` is `"beacon"`.
 
 ## 5. Threading
 
@@ -116,14 +116,14 @@ Thread state is **inside the encrypted payload**, never the plaintext envelope (
   "body": "<message text or a typed structure>",
   "conversation_id": "<stable thread label>",
   "seq": <integer, monotonic per sender within the thread>,
-  "parent_id": "<chat_envelope_id of the parent message, or null for the first>",
+  "parent_id": "<id of the parent message, or null for the first>",
   "recv_queue": "<optional; base64url; my durable-inbox queue_id (§8.1) for this conversation — deposit future messages to me here>"
 }
 ```
 
 - `conversation_id` is a stable label. The RECOMMENDED default is `SHA-256` of the two Bitcoin addresses sorted ascending and joined with `:` — a deterministic 1:1 thread id requiring no negotiation.
 - `recv_queue` is the optional durable-inbox handshake (§8.1.3): the sender advertises its own per-conversation `queue_id` so the peer routes durable deposits to it instead of the bootstrap queue. It is carried inside the AEAD-sealed payload so the inbox operator never learns the mapping. A client that omits it simply keeps using the bootstrap queue.
-- **`parent_id` MUST equal the `chat_envelope_id` of the message it replies to** (or `null` for the first in a thread). This makes each thread a verifiable hash-chain: a client MUST order and validate by the `parent_id` chain, and MUST NOT trust `created_at` (which is plaintext and untrusted) for ordering. A missing parent is a detectable gap.
+- **`parent_id` MUST equal the id of the message it replies to** (or `null` for the first in a thread): in v0 its base OC Lock envelope `id` (§2 v0 STATUS, §7.6), in the upgrade target its `chat_envelope_id`. This makes each thread a verifiable hash-chain: a client MUST order and validate by the `parent_id` chain, and MUST NOT trust `created_at` (which is plaintext and untrusted) for ordering. A missing parent is a detectable gap.
 
 This gives per-thread tamper-evidence. It is NOT a transport-layer anti-replay or anti-reorder guarantee: a relay can still withhold or delay delivery (§SECURITY).
 
@@ -321,7 +321,7 @@ A store-and-forward inbox operator MUST:
 1. Store the gift-wrap inner blob **byte-for-byte** — preserving the envelope `id`, `sig`, and ciphertext GCM tag, and preserving unknown fields (§13). A re-wrap fan-out (§3.3) is a detached `recipients[]` merge and MUST NOT recompute the signed `id`.
 2. Route **solely** on the opaque `queue_id` / `bootstrap_id`. It MUST NOT require, store, or index a Bitcoin address, a device pubkey, or any plaintext thread metadata, except that it checks, and MUST NOT store, the inbox pubkey of a §8.1.5 proof.
 3. Hold **no** key material of any party.
-4. Treat the queue as **availability, not authority**: a draining recipient re-verifies authenticity from the artifact alone (BIP-322 device-record binding + `chat_envelope_id`), exactly as for a relay-delivered message. The operator endpoint is a NAMED trust anchor for *availability* and MUST be surfaced plainly.
+4. Treat the queue as **availability, not authority**: a draining recipient re-verifies authenticity from the artifact alone (BIP-322 device-record binding + the envelope id: the base OC Lock `id` in v0, `chat_envelope_id` in the upgrade target), exactly as for a relay-delivered message. The operator endpoint is a NAMED trust anchor for *availability* and MUST be surfaced plainly.
 
 The Ed25519 substitution test passes by inheritance: the queue is an ordinary mailbox that asserts no Bitcoin claim of its own, but the authority of every message it holds derives from the BIP-322-rooted device record (§0), which collapses under substitution.
 
@@ -794,7 +794,7 @@ A client is OC Chat v0 compliant iff it:
 
 ## 12. Security model
 
-See [`SECURITY.md`](./SECURITY.md). In brief, OC Chat inherits OC Lock's guarantees (authenticity, confidentiality, identity binding) and gaps (no per-message forward secrecy, plaintext envelope metadata, no delivery guarantee) and adds: a beacon-trust posture for seals (not offline-verifiable in v0), a seal-existence metadata leak, and an offline-verifiable Lightning postage proof.
+See [`SECURITY.md`](./SECURITY.md). In brief, OC Chat inherits OC Lock's guarantees (authenticity, confidentiality, identity binding) and gaps (no per-message forward secrecy, plaintext envelope metadata, no delivery guarantee) and adds: a beacon-trust posture for seals (not offline-verifiable in v0), a seal-existence metadata leak, and a recipient-checked Lightning postage proof (§6.3).
 
 A verifier that accepts messages sent by an OC Agent under a `lock:chat` delegation MUST take the recipient from each message's envelope and count and measure the messages it holds, never reading those values from the agent action's `scope_exercised` (OC Lock SPEC §7.5).
 

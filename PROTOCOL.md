@@ -42,7 +42,7 @@ Bob has a laptop and a phone, each with its own device key and its own kind-3007
 
 1. Bob publishes a postage policy: `floor_sats: 100` and a Lightning Address (LNURL with LUD-18 payer data, the shipped v0 rail) resolving to **his own** wallet.
 2. Carol (a stranger) wants to message Bob. Her wallet fetches an invoice **directly** from Bob's endpoint, which mints a fresh one committing her per-DM nonce (OC is not in the path), pays it, and obtains the preimage.
-3. Carol's client embeds `postage{payment_hash, preimage, nonce, amount_sats, recipient}` in the sealed envelope (vector `vc05`). `postage` rides inside the ciphertext, which the `id` commits and the device signs, so it can't be altered.
+3. Carol's client embeds `postage{floor_sats, amount_sats, payment_hash, preimage, nonce, recipient}` and the carrier fields `bolt11`, `lnurl_metadata` and `payerdata` (SPEC §6.2) in the sealed envelope. Vector `vc05` carries the first six. `postage` rides inside the ciphertext, which the `id` commits and the device signs, so it can't be altered.
 4. Bob's client runs the six SPEC §6.3 checks **offline**: the preimage hashes to `payment_hash`; the invoice's description hash, which it re-derives itself over the verbatim metadata and payer data; the recipient and the payee node; the amount; Carol's nonce; and his spent-ledger. All pass → inbox. Invalid/absent → delivered but filtered/pending (the "Requests" surface), never dropped; Bob can approve Carol to let her reach his inbox normally thereafter.
 
 OC collects nothing. This is *sats as signal* — attention priced, not filtered — and it is the inverse of hashcash: the cost is hardware-neutral and accrues to the recipient as value. Contacts message for free; only stranger→inbox is gated.

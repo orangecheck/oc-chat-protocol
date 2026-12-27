@@ -6,7 +6,7 @@ OC Chat exists because `lock.ochk.io` proved the crypto and the transport work, 
 
 ## H1 — Chat is a mode of OC Lock, not a seventh verb
 
-We considered making "chat" its own protocol family. We rejected it. The six verbs (attest, lock, vote, stamp, agent, pledge) are complete; an unmet need reduces to a new *mode* of a verb or a composition. Messaging is continuous confidentiality — it *is* the lock verb, operating over a thread. So OC Chat adds two `kind` values to the OC Lock envelope and ships a thin dependent spec, exactly as `oc-find-protocol` depends on OrangeOS. Verb count stays six. The reference crypto is unchanged `@orangecheck/lock-*`.
+We considered making "chat" its own protocol family. We rejected it. The six verbs (attest, lock, vote, stamp, agent, pledge) are complete; an unmet need reduces to a new *mode* of a verb or a composition. Messaging is continuous confidentiality — it *is* the lock verb, operating over a thread. So OC Chat adds three `kind` values to the OC Lock envelope and ships a thin dependent spec. Verb count stays six. The reference crypto is unchanged `@orangecheck/lock-*`.
 
 ## H2 — A Bitcoin address is the right identity, and it is the whole wedge
 
@@ -44,7 +44,7 @@ A subtle but load-bearing decision. In base OC Lock the envelope `id` and the AE
 
 ## H9 — Postage is a preimage, sender→recipient direct, and the replay-binding is the hard part
 
-Anti-spam should be priced, not filtered — *sats as signal*. The proof must be a **bearer proof of settled sats**: the BOLT11/BOLT12 preimage, verifiable offline as `SHA-256(preimage) == payment_hash`. We explicitly reject NIP-57 zap receipts (the NIP-57 spec itself says a zap receipt is "not a proof of payment" — server-signed, forgeable) and we reject per-message Lightning for all sends (the Sphinx/Juggernaut model requires every user to run a node and is effectively abandoned). Postage gates only stranger→inbox; contacts message free; a free-tier alternative is a BIP-322 UTXO-age floor (no sats, but it links the message to an on-chain address). The honest open problem: binding the preimage to `recipient + amount + nonce` so it cannot be replayed. v0 solves it with the recipient's own endpoint minting a per-DM invoice without OC in the path, on LNURL, because BOLT12 `invoice_request` cannot reliably echo the nonce today (SPEC §6.1, §6.3). The proof is recipient-scoped, not one a third party can check.
+Anti-spam should be priced, not filtered — *sats as signal*. The proof must be a **bearer proof of settled sats**: the BOLT11/BOLT12 preimage, verifiable offline as `SHA-256(preimage) == payment_hash`. We explicitly reject NIP-57 zap receipts (the NIP-57 spec itself says a zap receipt is "not a proof of payment" — server-signed, forgeable) and we reject per-message Lightning for all sends (the Sphinx/Juggernaut model requires every user to run a node and is effectively abandoned). Postage gates only stranger→inbox; contacts message free; a free-tier alternative is a BIP-322 UTXO-age floor (no sats, but it links the message to an on-chain address). The hard part: binding the preimage to `recipient + amount + nonce` so it cannot be replayed. v0 solves it with the recipient's own endpoint minting a per-DM invoice without OC in the path, on LNURL, because BOLT12 `invoice_request` cannot reliably echo the nonce today (SPEC §6.1, §6.3). The proof is recipient-scoped, not one a third party can check.
 
 ## H10 — OC never touches the sats
 

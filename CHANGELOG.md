@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed — 2026-12-27
-- **§2, §4.3, §10.** §2 counts its three new `kind` values. §4.3 names the shipped v0 seal (§7.6) before the upgrade target's beacon device. §10 names the reserved 30115 as `pay-to-post`, as §14 does. No wire change.
+- **§2, §4.3, §10.** §2 counts its three new `kind` values. §4.3 names the shipped v0 seal (§7.6) before the upgrade target's beacon device. §10 names the reserved 30115 as `pay-to-post`, as §14 does. §5 and §8.1.4 use the base OC Lock envelope `id` in v0 for a reply's `parent_id` and for re-checking a drained message, since v0 computes no `chat_envelope_id`; the upgrade target keeps `chat_envelope_id`. The preamble counts three kinds, §12 calls postage recipient-checked, and §4.3 gates the seal on `unlock_block + confirmations`. No wire change.
 - **README, PROTOCOL, SECURITY, WHY.** They match the spec on postage (the six §6.3 checks, the sender's nonce, the LNURL rail, postage carried in the ciphertext, a recipient-scoped proof), on what a relay sees of a gift wrap, on the v0 seal and addressing, on v0's `identity` kind, on a device binding lasting until revocation, on per-thread chains, and on indexer resolution as a SHOULD.
 
 ## [0.8.0] — 2026-12-14
