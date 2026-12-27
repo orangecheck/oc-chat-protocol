@@ -29,7 +29,7 @@ Everything else (group keys, double-ratchet forward secrecy, the CLTV-witness se
 
 ## 2. Envelope kinds
 
-OC Chat introduces two new values for the OC Lock envelope `kind` field, alongside the existing `"identity"` and `"payment"`:
+OC Chat introduces three new values for the OC Lock envelope `kind` field, alongside the existing `"identity"` and `"payment"`:
 
 | `kind` | Mode | New fields |
 |---|---|---|
@@ -105,7 +105,7 @@ A first message that does not clear the recipient's policy is **delivered and de
 
 ### 4.3 `seal-til-block` (the timelock mode)
 
-`kind="chat-seal"` with a `seal` block (§7). The `content_key` is wrapped to a **named beacon** device, not the recipient; the beacon releases it only after the Bitcoin chain passes `seal.unlock_block`. **This is beacon-enforced policy, not Bitcoin consensus** (§7, SECURITY.md). The word "trustless" MUST NOT be used to describe a `kind="chat-seal"` envelope whose `seal.anchor` is `"beacon"`.
+`kind="chat-seal"` with a `seal` block (§7). **v0 (§7.6, what ships):** the reveal secret is timelock-encrypted to a drand round, and a conforming client shows the body only once it has confirmed the chain reached `seal.unlock_block`. **Upgrade target (§7.2–7.3):** the `content_key` is wrapped to a **named beacon** device, not the recipient; the beacon releases it only after the Bitcoin chain passes `seal.unlock_block`. **This is beacon-enforced policy, not Bitcoin consensus** (§7, SECURITY.md). The word "trustless" MUST NOT be used to describe a `kind="chat-seal"` envelope whose `seal.anchor` is `"beacon"`.
 
 ## 5. Threading
 
@@ -765,7 +765,7 @@ OC Chat claims a fresh block above OC Find's (unratified) 30094–30109 reservat
 | 30112 | seal / block-height anchor descriptor | `oc-lock-chat-seal:` | references the sealed envelope id + `unlock_block` + beacon. Specified, not shipped in v0: a v0 seal rides inside the ciphertext (§7.6), and v0 publishes no 30112 event. |
 | 30113 | reserved (group-key rotation) | `oc-lock-chat-*:` | registry extension; not canonical v0. |
 | **30114** | **discoverability directory / reachability listing** (addressable, NIP-33-replaceable) | `oc-lock-chat-dir:` | §8.2. d-tag = salted handle hash; opt-in, UTXO-gated, revocable by tombstone. |
-| 30115 | reserved (postage-policy record) | `oc-lock-chat-*:` | registry extension; not canonical v0. |
+| 30115 | reserved (`pay-to-post`, §8.3.3) | `oc-lock-chat-*:` | registry extension; not canonical v0. |
 
 The transport gift-wrap remains Nostr kind-1059 (NIP-59, not an OC-allocated kind). A Bitcoin-address device record remains kind-30078 under OC Lock's `oc-lock:device:` namespace (OC Lock SPEC §11); the `did:oc` session record in the first row shares that kind under `oc-chat:device:`. Relay AUTH (§8.4) uses **kind-22242** — a [NIP-42](https://nips.nostr.com/42) ephemeral handshake event, signed per connection and never stored; it is a Nostr protocol kind, NOT an OC-allocated or content-addressed artifact. Allocating these widened the family range from 30099 to 30115. The family's kind registry, public at [ochk.io/docs/ecosystem/nostr-kind-30078](https://ochk.io/docs/ecosystem/nostr-kind-30078), is the rolled-up table; this section and §14 are the source for OC Chat's kinds.
 

@@ -4,6 +4,12 @@ All notable changes to the OC Chat protocol.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed — 2026-12-27
+- **§2, §4.3, §10.** §2 counts its three new `kind` values. §4.3 names the shipped v0 seal (§7.6) before the upgrade target's beacon device. §10 names the reserved 30115 as `pay-to-post`, as §14 does. No wire change.
+- **README, PROTOCOL, SECURITY, WHY.** They match the spec on postage (the six §6.3 checks, the sender's nonce, the LNURL rail, postage carried in the ciphertext, a recipient-scoped proof), on what a relay sees of a gift wrap, on the v0 seal and addressing, on v0's `identity` kind, on a device binding lasting until revocation, on per-thread chains, and on indexer resolution as a SHOULD.
+
 ## [0.8.0] — 2026-12-14
 
 An intake channel says so in its descriptor, and a source client posts there under a throwaway identity by default. Standing delivery counts only its author's check-ins. Channel resolution, queues and the rest of the wire are unchanged; a 0.7.0 reader keeps the new field and reads an intake channel as an ordinary one.
